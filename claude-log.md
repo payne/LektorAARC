@@ -47,3 +47,15 @@
 - Verified the archive page lists the same 672 issues, in the same order and with the same titles, as the original. Built site went from about 963 MB to 74 MB. Updated README and tools/README; committed and pushed.
 
 **Notes:** Release files download rather than open in the browser. The PDFs are still in git history (about 900 MB of the repo); removing them would require rewriting history, not done.
+
+## 2026-12-16 — Shrink the repo by removing PDFs from git history
+
+**Request:** Fix the repo size (remove the Ham Hum PDFs, now in the release, from git history).
+
+**Actions:**
+- Backed up the full history to a git bundle (scratch folder, temporary) before changing anything.
+- `git filter-branch --index-filter 'git rm --cached ... "content/ham-hums/*.pdf"'` over all refs (4 commits; the photos were kept). The final tree is identical to before. Commit ids changed: `61548c0` → `4c86ad3` (main), and the release tag `ham-hums-archive` moved from `ab7e937` to `c7371fd`.
+- Deleted the `refs/original` backups, expired reflogs, ran `git gc --prune=now --aggressive`: local pack is 49 MB (was about 900 MB).
+- Force-pushed `main` and the `ham-hums-archive` tag (branch not protected). The release still has all 672 files; the Pages deploy of `4c86ad3` succeeded; a fresh clone is 61 MB.
+
+**Notes:** The GitHub API still reports about 905 MB until GitHub cleans up the removed data, which happens on its own schedule (GitHub Support can run it on request). Any other existing clones of the repo need `git fetch && git reset --hard origin/main` (or a fresh clone).
