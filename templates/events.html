@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% from "macros/page.html" import page_head %}
+{% from "macros/agenda.html" import agenda %}
+{% block body %}
+{{ page_head(this.title, this.lede) }}
+<div class="wrap">
+    {%- set upcoming = this.children.filter(F.date >= today()).all() %}
+    {%- if upcoming %}
+    {{ agenda(upcoming) }}
+    {%- else %}
+    <p class="callout">No upcoming events are listed right now.</p>
+    {%- endif %}
+    {%- if this.footer %}
+    <div class="small">{{ this.footer }}</div>
+    {%- endif %}
+</div>
+{% endblock %}

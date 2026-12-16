@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block body %}
+    <div class="page-head wrap">
+        <p class="meta"><a href="{{ '/news'|url }}">News</a> · {{ this.pub_date.strftime('%B') }} {{ this.pub_date.day }}, {{ this.pub_date.year }}</p>
+        <h1>{{ this.title }}</h1>
+        {%- if this.event_date and this.event_date < today() %}
+        <p class="callout">This event has passed. The post is kept here for the record.</p>
+        {%- endif %}
+    </div>
+    <article class="wrap prose">
+        {{ this.body }}
+    </article>
+{% endblock %}

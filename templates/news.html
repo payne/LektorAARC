@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% from "macros/page.html" import page_head %}
+{% block body %}
+{{ page_head(this.title) }}
+<div class="wrap news-list">
+    {%- for post in this.children %}
+    <article class="news-card">
+        <div>
+            <p class="meta">{{ post.pub_date.strftime('%B') }} {{ post.pub_date.day }}, {{ post.pub_date.year }}</p>
+            <h2><a href="{{ post|url }}">{{ post.title }}</a></h2>
+            {%- if post.summary %}
+            <p>{{ post.summary }}</p>
+            {%- endif %}
+        </div>
+    </article>
+    {%- endfor %}
+    {%- if this.footer %}
+    <div class="small">{{ this.footer }}</div>
+    {%- endif %}
+</div>
+{% endblock %}

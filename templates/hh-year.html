@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block title %}Ham Hums {{ this._id }} · Ak-Sar-Ben ARC{% endblock %}
+{% block body %}
+<div class="page-head wrap">
+    <p class="meta"><a href="{{ '/ham-hums'|url }}">Ham Hum archive</a></p>
+    <h1>Ham Hums, {{ this._id }}</h1>
+</div>
+<div class="wrap hh">
+    <section class="hh-year">
+        <ul>
+            {%- for issue in this.attachments %}
+            <li><a href="{{ issue|url }}" title="{{ issue.title }}{% if issue.pages %} · {{ issue.pages }} pages{% endif %}">{{ issue.label or issue._id }}</a></li>
+            {%- endfor %}
+        </ul>
+    </section>
+</div>
+{% endblock %}

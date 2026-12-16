@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% from "macros/page.html" import page_head %}
+{% block body %}
+{{ page_head(this.title, this.lede, meta=('<a href="' ~ ('/history'|url) ~ '">Club history</a>')|safe) }}
+<div class="wrap">
+    <ol class="plaques">
+        {%- for p in this.presidents.blocks %}
+        <li class="plaque">
+            <span class="plaque-name">{{ p.name }}</span>
+            <span class="plaque-call">{{ p.call }}</span>
+            <span class="plaque-years">{{ p.years }}</span>
+        </li>
+        {%- endfor %}
+    </ol>
+    {%- if this.note %}
+    <div class="small plaques-note">{{ this.note }}</div>
+    {%- endif %}
+</div>
+{% endblock %}

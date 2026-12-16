@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% from "macros/agenda.html" import agenda %}
+{% block body %}
+<div class="page-head wrap">
+    <p class="meta"><a href="{{ '/events'|url }}">Meetings &amp; events</a></p>
+    <h1>{{ this.title }}</h1>
+</div>
+<div class="wrap">
+    {{ agenda([this]) }}
+</div>
+{% endblock %}

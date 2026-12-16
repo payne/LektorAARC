@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% from "macros/page.html" import page_head %}
+{% block body %}
+{{ page_head(this.title, this.lede) }}
+<div class="wrap albums-page">
+    <ul class="albums">
+        {%- for album in this.children %}
+        {%- set photos = album.attachments.images.all() %}
+        {%- set cover = (album.attachments.get(album.cover) if album.cover else none) or (photos|first) %}
+        <li>
+            <a class="album-card" href="{{ album|url }}">
+                {%- if cover %}
+                <img src="{{ cover.thumbnail(480)|url }}" alt="" loading="lazy" />
+                {%- endif %}
+                <strong>{{ album.title }}</strong>
+                <span class="small">
+                    {% if album.year and album.year not in album.title %}{{ album.year }} · {% endif %}{{ photos|length }} photo{{ 's' if photos|length != 1 }}
+                </span>
+            </a>
+        </li>
+        {%- endfor %}
+    </ul>
+    {%- if this.note %}
+    <div class="callout">{{ this.note }}</div>
+    {%- endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+_model: repeaters
+---
+title: Repeaters & nets
+---
+lede: Omaha-area repeaters from the ARRL Repeater Directory. Any repeater may be off the air at a given time.
+---
+feature:
+
+<div class="feature-repeater">
+<div>
+<p class="eyebrow">Club repeater</p>
+<p class="freq">146.940 <span>MHz</span></p>
+<p>K0USA · −600 kHz · 131.8 Hz (tone on output)</p>
+</div>
+<p>
+            The primary ARES and SKYWARN repeater for Douglas County, on the KETV tower,
+            with remote receivers in Council Bluffs and near Ashland.
+        </p>
+</div>
+
+---
+nets_intro: Nets come and go and sometimes change time or frequency. This isn't a complete list.

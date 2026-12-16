@@ -1,0 +1,455 @@
+_model: past-presidents
+---
+title: Hall of Past Presidents
+---
+lede: Everyone who has led the Ak-Sar-Ben Amateur Radio Club, from the first meeting in 1944 to today.
+---
+presidents:
+
+#### president ####
+name: Nels Peter Nelson
+----
+call: W7RCF
+----
+years: 1945
+#### president ####
+name: John F. Leeder
+----
+call: W0UFD
+----
+years: 1946
+#### president ####
+name: Arthur Gaeth
+----
+call: W0FQB
+----
+years: 1947
+#### president ####
+name: Herbert Curry
+----
+call: W0QXR
+----
+years: 1948
+#### president ####
+name: Elmer Stein
+----
+call: W0AVM
+----
+years: 1949
+#### president ####
+name: Dr. Leon Becker
+----
+call: W0BBX
+----
+years: 1950
+#### president ####
+name: Earle Olson
+----
+call: W0JKE
+----
+years: 1951
+#### president ####
+name: John Orr
+----
+call: W0PHW
+----
+years: 1952
+#### president ####
+name: Rev. R.J. Strange
+----
+call: W0QHG
+----
+years: 1953
+#### president ####
+name: Frank Cooper
+----
+call: W0IOS
+----
+years: 1954
+#### president ####
+name: Arthur Stadler
+----
+call: W0QMD
+----
+years: 1955
+#### president ####
+name: Dick Eilers
+----
+call: W0YZV
+----
+years: 1956
+#### president ####
+name: Curtis Hicks
+----
+call: K0AMM
+----
+years: 1957
+#### president ####
+name: Edward Gutman
+----
+call: W0CQX
+----
+years: 1958
+#### president ####
+name: David Hollander
+----
+call: W0CJW
+----
+years: 1959
+#### president ####
+name: Max McKinney
+----
+call: W0YVV
+----
+years: 1960
+#### president ####
+name: John Droescher
+----
+call: K0KWB
+----
+years: 1961
+#### president ####
+name: Royal Enders
+----
+call: K0YLO
+----
+years: 1962
+#### president ####
+name: Joseph Berounsky
+----
+call: K0QDB
+----
+years: 1963
+#### president ####
+name: Louis Cutler
+----
+call: W0VLI
+----
+years: 1964
+#### president ####
+name: Edmound Donze
+----
+call: W0YEV
+----
+years: 1965
+#### president ####
+name: Bryon Smith Sr.
+----
+call: W0ICK
+----
+years: 1966
+#### president ####
+name: Ervan Heinz
+----
+call: WA0EEM
+----
+years: 1967
+#### president ####
+name: Robert C. Lockwood
+----
+call: WA0DHU
+----
+years: 1968
+#### president ####
+name: Royce Johnson
+----
+call: WA0KIL
+----
+years: 1969
+#### president ####
+name: Harold McClenahan
+----
+call: WA0DGA
+----
+years: 1970
+#### president ####
+name: James Droge
+----
+call: W0YCP
+----
+years: 1971
+#### president ####
+name: Edward Askew
+----
+call: WA0RDZ
+----
+years: 1972
+#### president ####
+name: Russell Minks
+----
+call: WA0VEE
+----
+years: 1973
+#### president ####
+name: Vernard Riportella
+----
+call: WB0GAJ
+----
+years: 1974
+#### president ####
+name: Marion Wilezynski
+----
+call: WB0BMV
+----
+years: 1974–1975
+#### president ####
+name: Edward Eichler
+----
+call: WB0BCB
+----
+years: 1976
+#### president ####
+name: Robert Conley
+----
+call: WB0LYU
+----
+years: 1977
+#### president ####
+name: James Peterson
+----
+call: WB0QGV
+----
+years: 1978
+#### president ####
+name: Thomas Thiessen
+----
+call: K0PQR
+----
+years: 1979
+#### president ####
+name: Richard Jugel
+----
+call: K0DG
+----
+years: 1980
+#### president ####
+name: James Wilson
+----
+call: WB0JPN
+----
+years: 1981
+#### president ####
+name: Walter Brown
+----
+call: KA0DMB
+----
+years: 1982
+#### president ####
+name: William Martin
+----
+call: N0ANQ
+----
+years: 1983
+#### president ####
+name: David Hamilton
+----
+call: N0CLW
+----
+years: 1984–1985
+#### president ####
+name: Jim Sanford
+----
+call: N0AIH
+----
+years: 1986
+#### president ####
+name: Duke Humphrey
+----
+call: WD0EWH
+----
+years: 1987
+#### president ####
+name: Bill True
+----
+call: WA9ASD
+----
+years: 1988
+#### president ####
+name: Mitch Gagne
+----
+call: N0AZF
+----
+years: 1989
+#### president ####
+name: Ken Noel
+----
+call: AJ0A
+----
+years: 1990
+#### president ####
+name: John Gebuhr
+----
+call: WB0CMC
+----
+years: 1991
+#### president ####
+name: Dave Kline
+----
+call: WJ0Z
+----
+years: 1992
+#### president ####
+name: Bill McCollum
+----
+call: KE0XQ
+----
+years: 1993
+#### president ####
+name: Todd LeMense
+----
+call: KK0DX
+----
+years: 1994
+#### president ####
+name: Mary Joseph
+----
+call: N0TRK
+----
+years: 1995
+#### president ####
+name: Eddie Edwards
+----
+call: K0IL
+----
+years: 1996
+#### president ####
+name: Rick Graham
+----
+call: AA0H
+----
+years: 1997
+#### president ####
+name: Linda Newman
+----
+call: W0NSA
+----
+years: 1998
+#### president ####
+name: Darwin Piatt
+----
+call: WB5HZH
+----
+years: 1998
+#### president ####
+name: Scott Avery
+----
+call: KA4ZZQ
+----
+years: 1999
+#### president ####
+name: Joe Mastendrea
+----
+call: N2DLY
+----
+years: 2000
+#### president ####
+name: Patrick Joseph
+----
+call: K0CTU
+----
+years: 2001
+#### president ####
+name: Dick Newsome
+----
+call: W0HXL
+----
+years: 2002
+#### president ####
+name: Jim Westcott
+----
+call: KA0KCV
+----
+years: 2003
+#### president ####
+name: Steve Schmitz
+----
+call: N0UP
+----
+years: 2004–2005
+#### president ####
+name: Todd LeMense
+----
+call: KK0DX
+----
+years: 2006
+#### president ####
+name: Bill McCollum
+----
+call: KE0XQ
+----
+years: 2007
+#### president ####
+name: Greg Babbit
+----
+call: W0AAI
+----
+years: 2008
+#### president ####
+name: Corby Krick
+----
+call: K0SKW
+----
+years: 2009
+#### president ####
+name: John Gebuhr
+----
+call: WB0CMC
+----
+years: 2010
+#### president ####
+name: Mary Joseph
+----
+call: N0TRK
+----
+years: 2011–2012
+#### president ####
+name: Tomas Hood
+----
+call: NW7US
+----
+years: 2013
+#### president ####
+name: Adam Kavan
+----
+call: KD0MMG
+----
+years: 2014–2015
+#### president ####
+name: Mitch Saure
+----
+call: WB0GBI
+----
+years: 2016
+#### president ####
+name: Kevin Hill
+----
+call: KA0VNY
+----
+years: 2017
+#### president ####
+name: Bill True
+----
+call: WA9ASD
+----
+years: 2018
+#### president ####
+name: Kevin Hill
+----
+call: KA0VNY
+----
+years: 2019
+#### president ####
+name: Sean Edwards
+----
+call: AD0QG
+----
+years: 2020
+#### president ####
+name: Pat Connel
+----
+call: W0UJO
+----
+years: 2021–2022
+
+---
+note: A name or call spelled wrong, or a year missing? Please tell an [officer](/contacts).

@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% from "macros/page.html" import page_head %}
+{% block body %}
+{%- set sections = this.videos.blocks|selectattr('_flowblock', 'equalto', 'video-section')|list %}
+{%- set chips %}
+    <nav class="chips" aria-label="Jump to">
+        {%- for s in sections %}
+        <a href="#{{ s.anchor }}">{{ s.heading }}</a>
+        {%- endfor %}
+    </nav>
+{%- endset %}
+{{ page_head(this.title, this.lede, chips|safe) }}
+<div class="wrap videos-page">
+    {%- set ns = namespace(open=false) %}
+    {%- for b in this.videos.blocks %}
+    {%- if b._flowblock == 'video-section' %}
+    {%- if ns.open %}
+        </ul>
+    </section>
+    {%- endif %}
+    {%- set ns.open = true %}
+    <section id="{{ b.anchor }}">
+        <h2>{{ b.heading }}</h2>
+        <ul class="videos">
+    {%- else %}
+            <li class="video">
+                <a class="video-frame" href="https://www.youtube.com/watch?v={{ b.youtube_id }}" data-embed="https://www.youtube-nocookie.com/embed/{{ b.youtube_id }}?autoplay=1&amp;rel=0" data-title="{{ b.title }}">
+                    <img src="https://i.ytimg.com/vi/{{ b.youtube_id }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" />
+                    <span class="video-play" aria-hidden="true"></span>
+                    <span class="visually-hidden">Play {{ b.title }}</span>
+                </a>
+                <h3>{{ b.title }}</h3>
+                {%- if b.meta %}
+                <p class="meta">{{ b.meta }}</p>
+                {%- endif %}
+            </li>
+    {%- endif %}
+    {%- endfor %}
+    {%- if ns.open %}
+        </ul>
+    </section>
+    {%- endif %}
+</div>
+{% endblock %}

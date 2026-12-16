@@ -1,0 +1,165 @@
+_model: page
+---
+title: New ham FAQ
+---
+lede: Answers to the questions we hear most from people who just passed their exam, or are about to.
+---
+body:
+
+Haven't taken the exam yet? Start with [Get licensed](/get-licensed). Anything not answered here, ask at
+a [meeting](/events) or on the [groups.io list](https://aksarbenarc.groups.io/g/main). Hams love questions.
+
+## Your license {#your-license}
+
+### When can I get on the air? {#when-can-i-get-on-the-air}
+
+If you were unlicensed, as soon as your new call sign shows up in the FCC's
+[license search](https://wireless2.fcc.gov/UlsApp/UlsSearch/searchLicense.jsp). That usually takes a week or two.
+
+If you were already licensed and upgraded, you can use your new privileges right away. Until the upgrade
+shows in the FCC database, add an indicator when you're on frequencies only your new class allows:
+"/AG" for General or "/AE" for Amateur Extra. On voice that sounds like "KX0XXX temporary AG," or
+"stroke AG" or "slash AG."
+
+### How do I check my license online? {#how-do-i-check-my-license-online}
+
+Use the FCC [license search](https://wireless2.fcc.gov/UlsApp/UlsSearch/searchLicense.jsp). Search by
+call sign, or by name: last name, then a comma, a space, and your first name.
+
+### Will I get a paper license? {#will-i-get-a-paper-license}
+
+Not unless you ask. The FCC stopped mailing them, but it's handy to have one. Sign in to the FCC's
+[License Manager](https://wireless2.fcc.gov/UlsEntry/licManager/login.jsp) to download your official
+license as a PDF, or set your preferences to have a paper copy mailed. Anyone can also print a
+"reference copy" from the license search results.
+
+### What kind of call sign will I get? {#what-kind-of-call-sign-will-i-get}
+
+US call signs start with A, K, N, or W, followed by a digit for the call district (Nebraska and Iowa are
+0) and more letters. A new Technician or General gets the next available "2 by 3" call, like KE0ABC. The
+district comes from the mailing address on your application.
+
+### Do I get a new call sign when I upgrade? {#do-i-get-a-new-call-sign-when-i-upgrade}
+
+Only if you ask for one. At the exam session, the VE team will show you the box to check on the NCVEC
+Form 605.
+
+### Can I pick my own call sign? {#can-i-pick-my-own-call-sign}
+
+Yes, through the FCC's vanity call sign program, as long as the call is available and allowed for your
+license class. Technicians and Generals can choose a 1 by 3 or 2 by 3 call, and Amateur Extras can also
+choose a 1 by 2, 2 by 1, or 2 by 2. 1 by 1 calls are only for special event stations. The
+[ARRL explains the process](https://www.arrl.org/applying-for-a-vanity-call). You can choose a call from
+another district, but some prefixes are reserved (KL7 for Alaska, KH6 for Hawaii, KP4 for Puerto Rico),
+and you only get one call sign at a time.
+
+### How long is my license good for? {#how-long-is-my-license-good-for}
+
+Ten years. You can renew online through the FCC up to 90 days before it expires. The FCC charges a $35
+application fee for new licenses, renewals, and vanity calls. Upgrading doesn't change your expiration
+date; if you're within 90 days of expiring when you upgrade, tell the VE team and they'll renew it at the
+same time.
+
+### What if my license expires? {#what-if-my-license-expires}
+
+There's a two-year grace period to renew without retesting, but **you can't transmit on an expired
+license**, grace period or not. After the grace period you have to take the exam again. Put a reminder in
+your calendar now.
+
+### Anything else to keep my license in good shape? {#anything-else-to-keep-my-license-in-good-shape}
+
+Keep your mailing address and email current with the FCC. Updating them is free in the License Manager.
+
+## Using repeaters {#using-repeaters}
+
+Most new hams start on 2-meter repeaters like the club's **K0USA on 146.940 MHz**. A repeater listens on
+one frequency and retransmits what it hears on another, from a tall tower, so a handheld can reach
+across the metro. See all the [area repeaters](/repeaters).
+
+### What's an offset? A tone? {#whats-an-offset-a-tone}
+
+On 2 meters the repeater listens 600 kHz away from where it transmits: below if the output is under 147
+MHz (a minus offset), above if it's over 147 MHz (plus). Most repeaters also need a sub-audible tone
+(CTCSS or "PL") before they'll retransmit you. K0USA is 146.940, minus offset, tone 131.8 Hz. Our
+[repeater list](/repeaters) has the settings for each one.
+
+### How do I make a call? {#how-do-i-make-a-call}
+
+Listen first to make sure no one's using it. Then give the call of the station you want, then yours:
+"KE0ABC, this is KE0XYZ." To let people know you're around, "KE0XYZ listening on 146.94" tells people
+scanning several repeaters which one you're on. If you can hear each other fine without the repeater,
+consider moving to a simplex frequency to leave the repeater free.
+
+### Repeater manners {#repeater-manners}
+
+- **Listen before you transmit.** To join a conversation, wait for a pause and say your call.
+- **Pause between transmissions.** Wait for the courtesy beep so others can break in, and so you don't time out the repeater (most cut off after about three minutes).
+- **Hand off by name** in a group conversation ("Joe, go ahead") so two people don't transmit at once.
+- **Emergencies come first.** Say "break, emergency" between transmissions if you need the repeater for one.
+- **It's public.** Anyone can listen, so don't announce that you're leaving town, and don't relay what you hear on police scanners.
+- **Ignore jammers.** Attention is what they want.
+- **Support the repeaters you use.** They take a lot of time and money to keep running. Joining the club helps keep K0USA on the air.
+
+A signal report through a repeater tells you how well you're getting *into* the repeater. "Full
+quieting" means no background noise on your signal. On summer evenings, ducting can carry VHF signals
+hundreds of miles and bring up distant repeaters on the same frequency.
+
+### Ham lingo {#ham-lingo}
+
+- **73**: best regards, used when signing off.
+- **QTH**: location. **QSY**: change frequency. **QSL**: I acknowledge, or a confirmation card. **QRZ**: who's calling me? **QRM / QRN**: man-made / natural interference. **QRT**: stopping transmitting.
+- **XYL / YL / OM**: wife / young lady / old man (any male ham).
+- **HT**: handheld transceiver. **Elmer**: a mentor.
+
+Learn the standard phonetic alphabet (Alpha, Bravo, Charlie…). It makes call signs much easier to copy
+on a weak signal.
+
+## Equipment {#equipment}
+
+### What radio should I buy first? {#what-radio-should-i-buy-first}
+
+Ask around first. Every ham has opinions, so ask a few, and ask to hold their radios. Our members can
+[borrow a club HT](/about#equipment) while they shop.
+
+For a first **handheld**, look for:
+
+- 2 meters and 70 cm (dual band), ideally with dual watch to hear two frequencies at once.
+- An alkaline battery case as a backup to the rechargeable pack.
+- The same model as someone who can help you program it.
+- Something you won't worry about taking into the field. The fancy radio can come later; your first radio won't be your last.
+
+Inexpensive imported radios are a cheap way on the air, but quality and FCC compliance vary, even within
+one model. Kenwood, Icom, Yaesu, and Alinco are safe bets.
+
+A **mobile radio** in the car or on a desk gets you further: look for at least 25 watts. On a desk you'll
+also need a 13.8-volt power supply, an antenna, and low-loss 50-ohm coax to reach it.
+
+### Where can I buy equipment? {#where-can-i-buy-equipment}
+
+Most gear is sold online and at hamfests, including our own Flea-Esta every fall. Large dealers include
+[Ham Radio Outlet](https://www.hamradio.com), [DX Engineering](https://www.dxengineering.com), and
+[GigaParts](https://www.gigaparts.com). Members also sell gear on the
+[groups.io list](https://aksarbenarc.groups.io/g/main). [eHam.net](https://www.eham.net) has reader reviews:
+read the comments, not just the scores.
+
+### What antenna should I put up? {#what-antenna-should-i-put-up}
+
+Two rules of thumb. A dollar spent on the antenna is worth ten spent on the radio. But even a so-so antenna
+beats none: small lots, apartments, and covenants are all problems other hams have solved. The ARRL's
+*Simple and Fun Antennas for Hams* is a good start, or ask at a meeting. Someone will have a copy to lend.
+
+## Getting involved {#getting-involved}
+
+### Should I join a club? {#should-i-join-a-club}
+
+Yes. Clubs are where you'll find help, opinions on gear, operating events, and friends. Most meet monthly
+for a short business meeting and a program. We'd love to see you at an [Ak-Sar-Ben ARC meeting](/events),
+and there are [other clubs around the area](/area-clubs), too. The ARRL also keeps a
+[club finder](https://www.arrl.org/find-a-club).
+
+### Is there a national organization? {#is-there-a-national-organization}
+
+The [ARRL](https://www.arrl.org), the national association for amateur radio. It publishes *QST*,
+represents hams to the FCC and Congress, and coordinates more volunteer exams than anyone else. Our club
+has been an ARRL affiliate since 1945.
+

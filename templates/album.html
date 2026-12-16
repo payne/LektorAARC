@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block body %}
+    <div class="page-head wrap">
+        <p class="meta"><a href="{{ '/photos'|url }}">{{ this.parent.title }}</a>{% if this.year %} · {{ this.year }}{% endif %}</p>
+        <h1>{{ this.title }}</h1>
+    </div>
+    <div class="wrap">
+        {%- if this.description %}
+        <div class="prose">{{ this.description }}</div>
+        {%- endif %}
+        <ul class="gallery" data-gallery>
+            {%- for photo in this.attachments.images %}
+            {%- set thumb = photo.thumbnail(480) %}
+            <li>
+                <a href="{{ photo|url }}" data-caption="{{ photo.caption }}">
+                    <img src="{{ thumb|url }}" alt="{{ photo.caption }}" loading="lazy" width="{{ thumb.width }}" height="{{ thumb.height }}" />
+                </a>
+                {%- if photo.caption %}
+                <span class="gallery-caption">{{ photo.caption }}</span>
+                {%- endif %}
+            </li>
+            {%- endfor %}
+        </ul>
+        <p><a href="{{ '/photos'|url }}">← All albums</a></p>
+    </div>
+{% endblock %}

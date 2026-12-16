@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+{% from "macros/page.html" import page_head %}
+{% block body %}
+{%- set data = bag('repeaters') %}
+{{ page_head(this.title, this.lede) }}
+<div class="wrap">
+    {{ this.feature }}
+
+    <nav class="chips" aria-label="Jump to">
+        {%- for band in data.bands %}
+        <a href="#band-{{ band.id }}">{{ band.name }}</a>
+        {%- endfor %}
+        <a href="#nets">Weekly nets</a>
+    </nav>
+
+    {%- for band in data.bands %}
+    <h2 id="band-{{ band.id }}">{{ band.name }}</h2>
+    <div class="table-scroll">
+        <table class="data">
+            <thead>
+                <tr><th>Output</th><th>Offset</th><th>Call</th><th>Tone</th><th>Sponsor</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+                {%- for r in band.repeaters %}
+                <tr class="{{ 'is-club' if r.club }}">
+                    <td class="mono">{{ r.output }}</td>
+                    <td class="mono">{{ r.offset }}</td>
+                    <td class="mono">{{ r.call }}</td>
+                    <td class="mono">{{ r.tone }}</td>
+                    <td>{{ r.sponsor }}</td>
+                    <td>{{ r.notes }}</td>
+                </tr>
+                {%- endfor %}
+            </tbody>
+        </table>
+    </div>
+    {%- endfor %}
+
+    <h2 id="nets">Weekly nets</h2>
+    {{ this.nets_intro }}
+    <div class="nets">
+        {%- for day in data.nets %}
+        <section>
+            <h3>{{ day.day }}</h3>
+            <ul>
+                {%- for n in day.nets %}
+                <li>
+                    <span class="mono">{{ n.time }}</span>
+                    <span class="mono freq-sm">{{ n.freq }}</span>
+                    <span>{{ n.name }}</span>
+                </li>
+                {%- endfor %}
+            </ul>
+        </section>
+        {%- endfor %}
+    </div>
+</div>
+{% endblock %}

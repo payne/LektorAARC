@@ -1,0 +1,69 @@
+_model: videos
+---
+title: Club videos
+---
+lede: Meeting programs, club activities, and the club on the local news.
+---
+videos:
+
+#### video-section ####
+heading: Meeting programs
+----
+anchor: meetings
+#### video ####
+title: Lance Collister
+----
+youtube_id: tvD1NfjCMrU
+----
+meta: January 2021
+#### video ####
+title: Bob Heil
+----
+youtube_id: Qu874c-f3aw
+----
+meta: November 2020
+#### video ####
+title: Robert Frey
+----
+youtube_id: NRawpFjldUo
+----
+meta: October 2020
+#### video-section ####
+heading: Club activities
+----
+anchor: activities
+#### video ####
+title: Frequency Movie - OTA
+----
+youtube_id: 0Ng7G8cjIuA
+----
+meta: 
+#### video ####
+title: Scenes from the Track Meet
+----
+youtube_id: GrjcbAAkrUc
+----
+meta: 
+#### video-section ####
+heading: In the news
+----
+anchor: news
+#### video ####
+title: KPTM AARC Field Day 2001
+----
+youtube_id: iHgyNDSvCh4
+----
+meta: June 2001
+#### video ####
+title: KMTV Coverage of Storm Spotters
+----
+youtube_id: 9_2O04ZIdQY
+----
+meta: 
+#### video ####
+title: The North Pole Net
+----
+youtube_id: Zq_Uk09mge8
+----
+meta: 
+

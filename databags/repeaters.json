@@ -1,0 +1,782 @@
+{
+  "bands": [
+    {
+      "id": "2m",
+      "name": "2m",
+      "repeaters": [
+        {
+          "output": "145.115",
+          "offset": "-",
+          "call": "WB0QQK",
+          "tone": "179.9",
+          "sponsor": "WB0QQK",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "145.130",
+          "offset": "-",
+          "call": "K0BVC",
+          "tone": "136.5",
+          "sponsor": "BVARC",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "145.175",
+          "offset": "-",
+          "call": "KD0CGR",
+          "tone": "",
+          "sponsor": "NE D-STAR",
+          "notes": "D-STAR",
+          "club": false
+        },
+        {
+          "output": "145.235",
+          "offset": "-",
+          "call": "W0JJK",
+          "tone": "131.8",
+          "sponsor": "W0JJK",
+          "notes": "Papillion, NE",
+          "club": false
+        },
+        {
+          "output": "145.265",
+          "offset": "-",
+          "call": "WN0L",
+          "tone": "",
+          "sponsor": "WN0L",
+          "notes": "Colon, NE",
+          "club": false
+        },
+        {
+          "output": "145.290",
+          "offset": "-",
+          "call": "N0WKF",
+          "tone": "",
+          "sponsor": "Heartland Hams",
+          "notes": "Glenwood, IA",
+          "club": false
+        },
+        {
+          "output": "145.310",
+          "offset": "-",
+          "call": "K0ASH",
+          "tone": "",
+          "sponsor": "Ashland ARC",
+          "notes": "Ashland, NE",
+          "club": false
+        },
+        {
+          "output": "145.370",
+          "offset": "-",
+          "call": "N0YMJ",
+          "tone": "",
+          "sponsor": "N0YMJ",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "145.390",
+          "offset": "-",
+          "call": "WB0YLA",
+          "tone": "136.5",
+          "sponsor": "WB0YLA",
+          "notes": "Thurman, IA",
+          "club": false
+        },
+        {
+          "output": "145.410",
+          "offset": "-",
+          "call": "AB0VX",
+          "tone": "97.4",
+          "sponsor": "AB0VX",
+          "notes": "Honey Creek/Crescent, IA; IRLP 3748",
+          "club": false
+        },
+        {
+          "output": "145.450",
+          "offset": "-",
+          "call": "K0BOY",
+          "tone": "",
+          "sponsor": "K0BOY",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "146.655",
+          "offset": "-",
+          "call": "N0NHB",
+          "tone": "146.2",
+          "sponsor": "N0NHB",
+          "notes": "Red Oak, IA",
+          "club": false
+        },
+        {
+          "output": "146.670",
+          "offset": "-",
+          "call": "KD0EFC",
+          "tone": "",
+          "sponsor": "KD0EFC",
+          "notes": "Fremont, NE",
+          "club": false
+        },
+        {
+          "output": "146.700",
+          "offset": "-",
+          "call": "K0TIK",
+          "tone": "",
+          "sponsor": "K0TIK",
+          "notes": "Nebraska City, NE",
+          "club": false
+        },
+        {
+          "output": "146.715",
+          "offset": "-",
+          "call": "WB0EMU",
+          "tone": "",
+          "sponsor": "NEAPCO",
+          "notes": "P25, NAC 293",
+          "club": false
+        },
+        {
+          "output": "146.730",
+          "offset": "-",
+          "call": "KJ0Z",
+          "tone": "103.5",
+          "sponsor": "KJ0Z",
+          "notes": "Nebraska City, NE",
+          "club": false
+        },
+        {
+          "output": "146.820",
+          "offset": "-",
+          "call": "K0SWI",
+          "tone": "",
+          "sponsor": "SWIARC",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "146.940",
+          "offset": "-",
+          "call": "K0USA",
+          "tone": "131.8",
+          "sponsor": "Ak-Sar-Ben ARC",
+          "notes": "Primary ARES repeater for Douglas County; tone on output only",
+          "club": true
+        },
+        {
+          "output": "147.000",
+          "offset": "+/-",
+          "call": "WB0CMC",
+          "tone": "",
+          "sponsor": "WB0CMC",
+          "notes": "Both offsets; linked to southwest Iowa repeaters",
+          "club": false
+        },
+        {
+          "output": "147.060",
+          "offset": "+",
+          "call": "W0JJK",
+          "tone": "",
+          "sponsor": "W0JJK",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "147.105",
+          "offset": "+",
+          "call": "KF0MS",
+          "tone": "",
+          "sponsor": "KF0MS",
+          "notes": "Fremont, NE",
+          "club": false
+        },
+        {
+          "output": "147.210",
+          "offset": "+",
+          "call": "KA0IJY",
+          "tone": "103.5",
+          "sponsor": "KA0IJY",
+          "notes": "Murray, NE",
+          "club": false
+        },
+        {
+          "output": "147.300",
+          "offset": "+",
+          "call": "WA0WTL",
+          "tone": "",
+          "sponsor": "WA0WTL",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "147.360",
+          "offset": "+",
+          "call": "K0BOY",
+          "tone": "",
+          "sponsor": "K0BOY",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "147.390",
+          "offset": "+",
+          "call": "W0WYV",
+          "tone": "131.8",
+          "sponsor": "Bellevue ARC",
+          "notes": "",
+          "club": false
+        }
+      ]
+    },
+    {
+      "id": "125m",
+      "name": "1.25m",
+      "repeaters": [
+        {
+          "output": "223.940",
+          "offset": "-",
+          "call": "WB0CMC",
+          "tone": "",
+          "sponsor": "WB0CMC",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "224.660",
+          "offset": "-",
+          "call": "WN0L",
+          "tone": "",
+          "sponsor": "WN0L",
+          "notes": "Fremont, NE",
+          "club": false
+        },
+        {
+          "output": "224.760",
+          "offset": "-",
+          "call": "WB0YLA",
+          "tone": "146.2",
+          "sponsor": "WB0YLA",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "224.820",
+          "offset": "-",
+          "call": "WB0CMC",
+          "tone": "",
+          "sponsor": "WB0CMC",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "224.940",
+          "offset": "-",
+          "call": "K0USA",
+          "tone": "",
+          "sponsor": "Ak-Sar-Ben ARC",
+          "notes": "",
+          "club": true
+        }
+      ]
+    },
+    {
+      "id": "70cm",
+      "name": "70cm",
+      "repeaters": [
+        {
+          "output": "442.025",
+          "offset": "+",
+          "call": "N0WKF",
+          "tone": "",
+          "sponsor": "N0WKF",
+          "notes": "Mineola, IA",
+          "club": false
+        },
+        {
+          "output": "442.125",
+          "offset": "+",
+          "call": "KD0CGR",
+          "tone": "",
+          "sponsor": "KD0CGR",
+          "notes": "D-STAR",
+          "club": false
+        },
+        {
+          "output": "442.475",
+          "offset": "+",
+          "call": "K0IJY",
+          "tone": "100.0",
+          "sponsor": "K0IJY",
+          "notes": "Murray, NE",
+          "club": false
+        },
+        {
+          "output": "442.525",
+          "offset": "+",
+          "call": "WB0GXD",
+          "tone": "100.0",
+          "sponsor": "WB0GXD",
+          "notes": "Council Bluffs, IA; EchoLink 51503",
+          "club": false
+        },
+        {
+          "output": "442.650",
+          "offset": "+",
+          "call": "K0BOY",
+          "tone": "",
+          "sponsor": "K0BOY",
+          "notes": "MotoTRBO",
+          "club": false
+        },
+        {
+          "output": "442.725",
+          "offset": "+",
+          "call": "WB0EMU",
+          "tone": "",
+          "sponsor": "WB0EMU",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "442.825",
+          "offset": "+",
+          "call": "K0AMP",
+          "tone": "",
+          "sponsor": "K0AMP",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "442.900",
+          "offset": "+",
+          "call": "N0UP",
+          "tone": "",
+          "sponsor": "N0UP",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "442.950",
+          "offset": "+",
+          "call": "KC0VEY",
+          "tone": "146.2",
+          "sponsor": "Heartland REACT",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "443.225",
+          "offset": "+",
+          "call": "KC0SMX",
+          "tone": "",
+          "sponsor": "KC0SMX",
+          "notes": "Murray, NE",
+          "club": false
+        },
+        {
+          "output": "443.350",
+          "offset": "+",
+          "call": "WB0QQK",
+          "tone": "179.9",
+          "sponsor": "Sarpy County EMA",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "443.450",
+          "offset": "+",
+          "call": "KB0SMX",
+          "tone": "100.0",
+          "sponsor": "KB0SMX",
+          "notes": "Linked to 443.225",
+          "club": false
+        },
+        {
+          "output": "443.600",
+          "offset": "+",
+          "call": "N0LWL",
+          "tone": "",
+          "sponsor": "N0LWL",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "443.725",
+          "offset": "+",
+          "call": "KF6SWL",
+          "tone": "",
+          "sponsor": "KF6SWL",
+          "notes": "IRLP 7943",
+          "club": false
+        },
+        {
+          "output": "443.775",
+          "offset": "+",
+          "call": "W0EQU",
+          "tone": "",
+          "sponsor": "Red Cross",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "443.825",
+          "offset": "+",
+          "call": "WB0QQK",
+          "tone": "179.9",
+          "sponsor": "Sarpy County EMA",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "443.925",
+          "offset": "+",
+          "call": "KG0S",
+          "tone": "103.5",
+          "sponsor": "KG0S",
+          "notes": "EchoLink 572977; IRLP 7536",
+          "club": false
+        },
+        {
+          "output": "443.975",
+          "offset": "+",
+          "call": "KC0VEY",
+          "tone": "114.8",
+          "sponsor": "Heartland REACT",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "444.025",
+          "offset": "+",
+          "call": "KC0ECI",
+          "tone": "146.2",
+          "sponsor": "KC0ECI",
+          "notes": "Red Oak, IA",
+          "club": false
+        },
+        {
+          "output": "444.050",
+          "offset": "+",
+          "call": "KA0JTI",
+          "tone": "",
+          "sponsor": "KA0JTI",
+          "notes": "EchoLink 219166",
+          "club": false
+        },
+        {
+          "output": "444.075",
+          "offset": "+",
+          "call": "N0ZHX",
+          "tone": "",
+          "sponsor": "N0ZHX",
+          "notes": "Missouri Valley, IA",
+          "club": false
+        },
+        {
+          "output": "444.175",
+          "offset": "+",
+          "call": "W0UVQ",
+          "tone": "",
+          "sponsor": "W0UVQ",
+          "notes": "Fremont, NE",
+          "club": false
+        },
+        {
+          "output": "444.325",
+          "offset": "+",
+          "call": "N0WKF",
+          "tone": "",
+          "sponsor": "N0WKF",
+          "notes": "Glenwood, IA",
+          "club": false
+        },
+        {
+          "output": "444.350",
+          "offset": "+",
+          "call": "K0BVC",
+          "tone": "",
+          "sponsor": "BVARC",
+          "notes": "Woodbine, IA",
+          "club": false
+        },
+        {
+          "output": "444.375",
+          "offset": "+",
+          "call": "KF0MS",
+          "tone": "",
+          "sponsor": "KF0MS",
+          "notes": "Fremont, NE",
+          "club": false
+        },
+        {
+          "output": "444.400",
+          "offset": "+",
+          "call": "KC0R",
+          "tone": "",
+          "sponsor": "KC0R",
+          "notes": "Blair, NE",
+          "club": false
+        },
+        {
+          "output": "444.425",
+          "offset": "+",
+          "call": "N0YMJ",
+          "tone": "141.3",
+          "sponsor": "N0YMJ",
+          "notes": "Yutan, NE",
+          "club": false
+        },
+        {
+          "output": "444.650",
+          "offset": "+",
+          "call": "K0BOY",
+          "tone": "",
+          "sponsor": "K0BOY",
+          "notes": "",
+          "club": false
+        },
+        {
+          "output": "444.800",
+          "offset": "+",
+          "call": "AB0VX",
+          "tone": "97.4",
+          "sponsor": "AB0VX",
+          "notes": "Honey Creek, IA; IRLP 3548",
+          "club": false
+        },
+        {
+          "output": "444.825",
+          "offset": "+",
+          "call": "K0AMP",
+          "tone": "",
+          "sponsor": "K0AMP",
+          "notes": "Ashland, NE",
+          "club": false
+        },
+        {
+          "output": "444.925",
+          "offset": "+",
+          "call": "K0BVC",
+          "tone": "136.5",
+          "sponsor": "BVARC",
+          "notes": "Mondamin, IA; IRLP 3328",
+          "club": false
+        },
+        {
+          "output": "444.975",
+          "offset": "+",
+          "call": "K0BOY",
+          "tone": "",
+          "sponsor": "K0BOY",
+          "notes": "",
+          "club": false
+        }
+      ]
+    },
+    {
+      "id": "Other",
+      "name": "Other",
+      "repeaters": [
+        {
+          "output": "29.640",
+          "offset": "-",
+          "call": "WB0QQK",
+          "tone": "",
+          "sponsor": "WB0QQK",
+          "notes": "10m; linked to 444.875",
+          "club": false
+        },
+        {
+          "output": "53.390",
+          "offset": "-",
+          "call": "K0BVC",
+          "tone": "136.5",
+          "sponsor": "BVARC",
+          "notes": "6m",
+          "club": false
+        },
+        {
+          "output": "144.390",
+          "offset": "",
+          "call": "K0USA",
+          "tone": "",
+          "sponsor": "Ak-Sar-Ben ARC",
+          "notes": "APRS digipeater",
+          "club": true
+        },
+        {
+          "output": "144.390",
+          "offset": "",
+          "call": "KE6DZD",
+          "tone": "",
+          "sponsor": "KE6DZD",
+          "notes": "APRS I-Gate",
+          "club": false
+        },
+        {
+          "output": "927.325",
+          "offset": "-",
+          "call": "N0ZHX",
+          "tone": "110.9",
+          "sponsor": "N0ZHX",
+          "notes": "33cm",
+          "club": false
+        },
+        {
+          "output": "927.475",
+          "offset": "-",
+          "call": "KA0IJY",
+          "tone": "103.5",
+          "sponsor": "KA0IJY",
+          "notes": "33cm; Murray, NE",
+          "club": false
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "day": "Monday",
+      "nets": [
+        {
+          "time": "7 PM",
+          "freq": "145.290",
+          "name": "Southwest Iowa ARES (Glenwood, IA)"
+        },
+        {
+          "time": "8 PM",
+          "freq": "144.220",
+          "name": "NE Missouri SWOT"
+        },
+        {
+          "time": "9 PM",
+          "freq": "146.940",
+          "name": "Chat Net (K0USA repeater)"
+        }
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "nets": [
+        {
+          "time": "7 PM",
+          "freq": "147.360",
+          "name": "QCWA Net, Chapter 210 (Seasonal, October through March)"
+        },
+        {
+          "time": "8 PM",
+          "freq": "50.200",
+          "name": "6m SSB Net"
+        },
+        {
+          "time": "9 PM",
+          "freq": "145.310",
+          "name": "Washington Co. ARES (Washington Co., NE)"
+        }
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "nets": [
+        {
+          "time": "7 PM",
+          "freq": "146.670",
+          "name": "Dodge Co. ARES (Dodge Co., NE)"
+        },
+        {
+          "time": "8 PM",
+          "freq": "147.390",
+          "name": "Mid-America Council Radio Scouting Net (PL 131.8)"
+        },
+        {
+          "time": "8 PM",
+          "freq": "145.310",
+          "name": "Saunders Co. ARES (Saunders Co., NE)"
+        },
+        {
+          "time": "9 PM",
+          "freq": "442.225",
+          "name": "Pottawattamie County ARES (Council Bluffs, IA)"
+        }
+      ]
+    },
+    {
+      "day": "Thursday",
+      "nets": [
+        {
+          "time": "8 PM",
+          "freq": "28.350",
+          "name": "10-Meter Net"
+        },
+        {
+          "time": "8 PM",
+          "freq": "144.250",
+          "name": "2-Meter SSB Net"
+        },
+        {
+          "time": "8 PM",
+          "freq": "146.360",
+          "name": "Heartland DX Association"
+        },
+        {
+          "time": "9 PM",
+          "freq": "28.305",
+          "name": "10-Meter Net"
+        }
+      ]
+    },
+    {
+      "day": "Friday",
+      "nets": [
+        {
+          "time": "10 PM",
+          "freq": "224.760",
+          "name": "Promote the Band Net"
+        }
+      ]
+    },
+    {
+      "day": "Saturday",
+      "nets": [
+        {
+          "time": "12 PM",
+          "freq": "146.820",
+          "name": "Swap Net (Council Bluffs, IA)"
+        },
+        {
+          "time": "7 PM",
+          "freq": "145.290",
+          "name": "Heartland Hams Saturday Tech Net"
+        },
+        {
+          "time": "8:30 PM",
+          "freq": "3.921",
+          "name": "QCWA Chapter 20"
+        }
+      ]
+    },
+    {
+      "day": "Sunday",
+      "nets": [
+        {
+          "time": "8 AM",
+          "freq": "3.9025",
+          "name": "Swap Net"
+        },
+        {
+          "time": "8:30 AM",
+          "freq": "3.8965",
+          "name": "3900 Club"
+        },
+        {
+          "time": "9 PM",
+          "freq": "146.940",
+          "name": "Douglas Co. ARES Net (K0USA repeater)"
+        }
+      ]
+    }
+  ]
+}

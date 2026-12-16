@@ -1,0 +1,39 @@
+_model: home
+---
+title: Home
+---
+eyebrow: Omaha, Nebraska · K0USA
+---
+headline: Omaha's amateur radio club since 1945.
+---
+lede:
+
+We're a general-interest club. We run the K0USA repeater, provide communications for community events,
+help new hams get licensed, and meet every month to talk radio.
+
+---
+quick_links:
+
+#### quick-link ####
+title: New to ham radio?
+----
+text: How to study, where to test, and your first year of membership free.
+----
+link: /get-licensed
+#### quick-link ####
+title: K0USA 146.940
+----
+text: Our repeater, plus the area repeater directory and weekly nets.
+----
+link: /repeaters
+#### quick-link ####
+title: Join or renew
+----
+text: $20 a year. Students $8, family members $4.
+----
+link: /join
+
+---
+news_count: 2
+---
+agenda_count: 6

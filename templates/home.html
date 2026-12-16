@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+{% from "macros/agenda.html" import agenda %}
+{% block title %}Ak-Sar-Ben Amateur Radio Club · Omaha, Nebraska{% endblock %}
+{% block body %}
+{%- set events = site.get('/events') %}
+{%- set upcoming = events.children.filter(F.date >= today()).all() %}
+{%- set next_meeting = upcoming|selectattr('kind', 'equalto', 'meeting')|first %}
+<section class="hero">
+    <div class="wrap hero-grid">
+        <div class="hero-copy">
+            <p class="eyebrow">{{ this.eyebrow }}</p>
+            <h1>{{ this.headline }}</h1>
+            <p class="lede">{{ this.lede|string|replace('<p>', '')|replace('</p>', '')|trim|safe }}</p>
+            <div class="hero-actions">
+                <a class="button button-accent" href="{{ '/get-licensed'|url }}">Get your license</a>
+                <a class="button button-ghost" href="{{ '/join'|url }}">Join the club</a>
+            </div>
+        </div>
+        {%- if next_meeting %}
+        <aside class="meeting-card" aria-labelledby="next-meeting">
+            <p class="eyebrow" id="next-meeting">Next meeting</p>
+            <p class="meeting-date">{{ next_meeting.date.strftime('%A, %B') }} {{ next_meeting.date.day }}</p>
+            <p class="meeting-time">{{ next_meeting.time.split(' – ')[0] if next_meeting.time else '7 PM' }} · Everyone welcome</p>
+            <dl>
+                {%- if next_meeting.program %}
+                <dt>Program</dt>
+                <dd>{{ next_meeting.program }}</dd>
+                {%- endif %}
+                <dt>Where</dt>
+                <dd>
+                    {{ events.meeting_venue }}<br />
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query={{ (events.meeting_venue ~ ' ' ~ events.meeting_address)|urlencode }}">{{ events.meeting_address }}</a>
+                </dd>
+            </dl>
+            <p class="small">{{ events.meeting_note }}</p>
+        </aside>
+        {%- endif %}
+    </div>
+</section>
+
+<section class="quick wrap" aria-label="Quick links">
+    {%- for q in this.quick_links.blocks %}
+    <a class="quick-card" href="{{ q.link|string|url }}">
+        <strong>{{ q.title }}</strong>
+        <span>{{ q.text }}</span>
+    </a>
+    {%- endfor %}
+</section>
+
+<div class="wrap home-grid">
+    <section aria-labelledby="news-heading">
+        <div class="section-head">
+            <h2 id="news-heading">News</h2>
+            <a href="{{ '/news'|url }}">All news →</a>
+        </div>
+        {%- set posts = site.get('/news').children.all()|reject('passed_event')|list %}
+        {%- for post in posts[:this.news_count or 2] %}
+        <article class="news-card">
+            <div>
+                <p class="meta">{{ post.pub_date.strftime('%B') }} {{ post.pub_date.day }}, {{ post.pub_date.year }}</p>
+                <h3><a href="{{ post|url }}">{{ post.title }}</a></h3>
+                {%- if post.summary %}
+                <p>{{ post.summary }}</p>
+                {%- endif %}
+            </div>
+        </article>
+        {%- endfor %}
+    </section>
+
+    <section aria-labelledby="upcoming-heading">
+        <div class="section-head">
+            <h2 id="upcoming-heading">Coming up</h2>
+            <a href="{{ '/events'|url }}">Full calendar →</a>
+        </div>
+        {{ agenda(upcoming[:this.agenda_count or 6]) }}
+    </section>
+</div>
+{% endblock %}

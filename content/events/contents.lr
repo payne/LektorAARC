@@ -1,0 +1,17 @@
+_model: events
+---
+title: Meetings & events
+---
+lede:
+
+The club meets the **second Friday of every month at 7 PM** at the
+American Red Cross, [2912 S 80th Ave, Omaha, NE](https://www.google.com/maps/search/?api=1&query=American+Red+Cross+2912+S+80th+Ave+Omaha+NE). Visitors are always welcome.
+
+---
+meeting_venue: American Red Cross
+---
+meeting_address: 2912 S 80th Ave, Omaha, NE
+---
+meeting_note: Second Friday of every month.
+---
+footer: Area club meetings and exam sessions are listed as a courtesy; check with the host club before you go.

@@ -1,0 +1,99 @@
+{%- set nav = [
+  ('/events', 'Meetings & Events'),
+  ('/get-licensed', 'Get Licensed'),
+  ('/repeaters', 'Repeaters & Nets'),
+  ('/news', 'News'),
+] -%}
+{%- set about_nav = [
+  ('/about', 'About the club'),
+  ('/history', 'Club history'),
+  ('/ham-hums', 'Ham Hum newsletter'),
+  ('/photos', 'Photos'),
+  ('/videos', 'Videos'),
+] -%}
+{%- macro current(path) -%}
+{{ 'page' if this and (this.path == path or this.path.startswith(path ~ '/')) else 'false' }}
+{%- endmacro -%}
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}{{ this.title }} · Ak-Sar-Ben ARC{% endblock %}</title>
+    <meta name="description" content="The Ak-Sar-Ben Amateur Radio Club has served Omaha hams since 1945. Meetings, license help, the K0USA repeater, and public service events." />
+    <link rel="icon" href="{{ '/favicon.ico'|asseturl }}" />
+    <link rel="stylesheet" href="{{ '/css/site.css'|asseturl }}" />
+    <script>document.documentElement.className = "js";</script>
+    <script src="{{ '/js/site.js'|asseturl }}" defer></script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="{{ '/'|url }}">
+                <img src="{{ '/img/shield.gif'|asseturl }}" alt="" width="44" height="50" />
+                <span>
+                    <strong>Ak-Sar-Ben Amateur Radio Club</strong>
+                    <small>K0USA · Serving Omaha since 1945</small>
+                </span>
+            </a>
+            <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span></button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                {%- for href, label in nav %}
+                <a href="{{ href|url }}" aria-current="{{ current(href) }}">{{ label }}</a>
+                {%- endfor %}
+                {%- set about_active = this and (about_nav|map(attribute=0)|select('equalto', this.path)|list or this.path.startswith('/photos/')) %}
+                <div class="nav-menu">
+                    <button type="button" class="nav-menu-button {{ 'is-current' if about_active }}" aria-expanded="false" aria-controls="menu-5">About</button>
+                    <div id="menu-5" class="nav-flyout">
+                        {%- for href, label in about_nav %}
+                        <a href="{{ href|url }}" aria-current="{{ current(href) }}">{{ label }}</a>
+                        {%- endfor %}
+                    </div>
+                </div>
+                <a class="nav-cta" href="{{ '/join'|url }}" aria-current="{{ current('/join') }}">Join / Renew</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+{% block body %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <div>
+                <strong>Ak-Sar-Ben Amateur Radio Club, Inc.</strong>
+                <p>PO Box 24551<br />Omaha, NE 68124</p>
+                <p>An ARRL affiliated club since 1945.</p>
+            </div>
+            <div>
+                <strong>Find us</strong>
+                <p>
+                    <a href="https://aksarbenarc.groups.io/g/main">Groups.io mailing list</a><br />
+                    <a href="{{ '/eswap'|url }}">eSwap: gear for sale</a><br />
+                    <a href="https://www.facebook.com/aksarbenarc/">Facebook</a><br />
+                    <a href="{{ '/contacts'|url }}">Officers &amp; contacts</a><br />
+                    <a href="{{ '/area-clubs'|url }}">Area clubs</a>
+                </p>
+            </div>
+            <div>
+                <strong>The club</strong>
+                <p>
+                    <a href="{{ '/activities'|url }}">Activities</a><br />
+                    <a href="{{ '/history'|url }}">Club history</a><br />
+                    <a href="{{ '/past-presidents'|url }}">Past presidents</a><br />
+                    <a href="{{ '/photos'|url }}">Photos</a> · <a href="{{ '/videos'|url }}">Videos</a><br />
+                    <a href="{{ '/ham-hums'|url }}">Ham Hum newsletter archive</a><br />
+                    <a href="{{ '/new-ham-faq'|url }}">New ham FAQ</a>
+                </p>
+            </div>
+            <div>
+                <strong>On the air</strong>
+                <p>K0USA 146.940 MHz (−600 kHz) · PL 131.8<br />Douglas Co. ARES net, Sundays 9 PM</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

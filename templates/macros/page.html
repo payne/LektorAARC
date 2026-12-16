@@ -1,0 +1,14 @@
+{% macro page_head(title, lede=none, extra=none, meta=none) -%}
+<div class="page-head wrap">
+    {%- if meta %}
+    <p class="meta">{{ meta }}</p>
+    {%- endif %}
+    <h1>{{ title }}</h1>
+    {%- if lede %}
+    <p class="lede">{{ lede|string|replace('<p>', '')|replace('</p>', '')|trim|safe }}</p>
+    {%- endif %}
+    {%- if extra %}
+    {{ extra }}
+    {%- endif %}
+</div>
+{%- endmacro %}

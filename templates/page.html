@@ -1,0 +1,8 @@
+{% extends "layout.html" %}
+{% from "macros/page.html" import page_head %}
+{% block body %}
+    {{ page_head(this.title, this.lede) }}
+    <article class="wrap prose">
+        {{ this.body }}
+    </article>
+{% endblock %}

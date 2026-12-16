@@ -1,0 +1,95 @@
+_model: html-page
+---
+title: Join or renew
+---
+lede: Membership is open to anyone with an interest in amateur radio, licensed or not.
+---
+body:
+
+<div class="wrap">
+<p class="callout">
+<strong>Coming soon:</strong> online renewal and applications through HamClubOnline, the system the club
+            uses to manage membership. Until then, renew or apply by mail or at a meeting.
+        </p>
+<div class="join-grid">
+<section aria-labelledby="renew-heading" class="join-card">
+<p class="eyebrow">Already a member</p>
+<h2 id="renew-heading">Renew your membership</h2>
+<p>
+                Renew online in about a minute: enter your callsign or email on HamClubOnline and pay by card.
+                No login needed.
+            </p>
+<span aria-disabled="true" class="button is-disabled">Renew online · $20 <span class="soon">Coming soon</span></span>
+<div class="join-or"><span>or</span></div>
+<p class="small">
+                Mail a check to <strong>AARC, PO Box 24551, Omaha, NE 68124</strong>, or bring it to any
+                <a href="/events">meeting</a>.
+            </p>
+</section>
+<section aria-labelledby="apply-heading" class="join-card">
+<p class="eyebrow">New to the club</p>
+<h2 id="apply-heading">Become a member</h2>
+<ol class="steps">
+<li>
+<strong>Apply.</strong> Licensed US hams can apply online through HamClubOnline; you'll need your
+                    callsign and FRN.                    Not licensed yet? Use the paper form.
+                </li>
+<li><strong>We vote you in.</strong> Under the club bylaws, the membership approves new members at a meeting.</li>
+<li><strong>Pay your dues</strong> once you're approved, online or by check.</li>
+</ol>
+<div class="button-row">
+<span aria-disabled="true" class="button is-disabled">Apply online <span class="soon">Coming soon</span></span>
+<a class="button button-secondary" href="https://www.aksarbenarc.org/home/phocadownload/Membership/2026MembershipForm.pdf">Paper form (PDF)</a>
+</div>
+</section>
+</div>
+<div class="callout callout-green">
+<strong>Newly licensed? Your first year is free.</strong>
+        If you got your license in the last 12 months, bring your CSCE or a copy of your license to a meeting, or
+        email your application to <a href="mailto:membership@aksarbenarc.org">membership@aksarbenarc.org</a>.
+        <a href="/get-licensed">Not licensed yet?</a>
+</div>
+</div>
+
+<article class="wrap prose">
+<h2>Dues</h2>
+<table>
+<thead><tr><th>Membership</th><th>Annual dues</th></tr></thead>
+<tbody>
+<tr>
+<td>Regular                    </td>
+<td><strong>$20</strong></td>
+</tr>
+<tr>
+<td>Spouse of a regular member                    </td>
+<td><strong>$4</strong></td>
+</tr>
+<tr>
+<td>Minor dependent of a regular member                    </td>
+<td><strong>$4</strong></td>
+</tr>
+<tr>
+<td>Student                            <br/><span class="small">Full-time high school or college</span>
+</td>
+<td><strong>$8</strong></td>
+</tr>
+<tr>
+<td>Newly licensed                            <br/><span class="small">First year free if licensed in the last 12 months</span>
+</td>
+<td><strong>Free</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>Why can't I pay when I apply?</h2>
+<p>
+        The club bylaws have the membership vote on each new member before dues are accepted. Once you're approved,
+        you can pay right away.
+    </p>
+<h2>Voting and office</h2>
+<p>
+        Only licensed members may vote. To serve as an officer or board member, you must be current on your dues,
+        hold a current amateur license, and be at least 18.
+    </p>
+<p>Read the <a href="https://www.aksarbenarc.org/home/phocadownload/Membership/aarcbylaws.pdf">AARC bylaws (PDF)</a>.</p>
+</article>
+

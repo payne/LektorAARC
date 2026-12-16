@@ -1,0 +1,25 @@
+_model: html-page
+---
+title: eSwap
+---
+lede: Ham gear for sale (and wanted) by club members. Anyone can look; deal directly with the seller.
+---
+head_extra: <p><a class="button" href="/eswap/new">List something</a></p>
+---
+body:
+
+<div class="wrap eswap">
+<p class="callout">Nothing listed right now. Have something to sell? <a href="/eswap/new">List it here</a>.</p>
+<ul class="swap-list">
+</ul>
+<section class="swap-rules" id="rules">
+<h2>How eSwap works</h2>
+<ul>
+<li>Listing is for AARC members. Viewing is open to everyone.</li>
+<li>Amateur radio and electronics gear only, or items wanted.</li>
+<li>An officer checks each ad before it goes up. Ads run 60 days, and you can renew or take yours down any time with the link you get when you list it.</li>
+<li>Buyers contact the seller directly. The club isn't part of the deal and can't vouch for any item.</li>
+</ul>
+</section>
+</div>
+
