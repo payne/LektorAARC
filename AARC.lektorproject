@@ -1,5 +1,5 @@
 [project]
 name = Ak-Sar-Ben ARC
-url = https://aarc.runasp.net/
-url_style = absolute
+url = https://payne.github.io/LektorAARC/
+url_style = relative
 locale = en_US

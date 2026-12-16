@@ -18,6 +18,7 @@
 <html lang="en" class="no-js">
 <head>
     <meta charset="utf-8" />
+    {% block head_extra %}{% endblock %}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{% block title %}{{ this.title }} · Ak-Sar-Ben ARC{% endblock %}</title>
     <meta name="description" content="The Ak-Sar-Ben Amateur Radio Club has served Omaha hams since 1945. Meetings, license help, the K0USA repeater, and public service events." />

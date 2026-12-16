@@ -4,12 +4,12 @@ title: eSwap
 ---
 lede: Ham gear for sale (and wanted) by club members. Anyone can look; deal directly with the seller.
 ---
-head_extra: <p><a class="button" href="/eswap/new">List something</a></p>
+head_extra: <p><a class="button" href="../contacts/">List something</a></p>
 ---
 body:
 
 <div class="wrap eswap">
-<p class="callout">Nothing listed right now. Have something to sell? <a href="/eswap/new">List it here</a>.</p>
+<p class="callout">Nothing listed right now. Have something to sell? <a href="../contacts/">Contact an officer</a> to list it.</p>
 <ul class="swap-list">
 </ul>
 <section class="swap-rules" id="rules">
