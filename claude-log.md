@@ -59,3 +59,9 @@
 - Force-pushed `main` and the `ham-hums-archive` tag (branch not protected). The release still has all 672 files; the Pages deploy of `4c86ad3` succeeded; a fresh clone is 61 MB.
 
 **Notes:** The GitHub API still reports about 905 MB until GitHub cleans up the removed data, which happens on its own schedule (GitHub Support can run it on request). Any other existing clones of the repo need `git fetch && git reset --hard origin/main` (or a fresh clone).
+
+## 2026-12-16 — Question: does the GitHub account have a storage quota?
+
+**Request:** Does the GitHub account have a total storage quota across repos?
+
+**Answer (from GitHub Docs):** No overall cap on ordinary git repository storage. Limits are per repository (recommended under 1 GB, strongly under 5 GB, 10 GB on disk; files 100 MB max; pushes 2 GB max) and per feature: release files under 2 GiB each, up to 1,000 per release, no total or bandwidth limit; Pages sites 1 GB. Account-wide allowances exist only for Git LFS (10 GiB storage + 10 GiB bandwidth on Free) and Packages + Actions artifacts (500 MB shared, private repos). This project uses none of the metered ones: public repo, no LFS, PDFs in a release (about 0.9 GB), repo about 50 MB, Pages site 74 MB. No files changed.
