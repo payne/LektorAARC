@@ -1,1 +1,100 @@
 _model: hh-year
+---
+archived:
+
+#### hh-archived-issue ####
+file: hum202401.pdf
+----
+label: Jan
+----
+title: January 2024
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202402.pdf
+----
+label: Feb
+----
+title: February 2024
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum202403.pdf
+----
+label: Mar
+----
+title: March 2024
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum202404.pdf
+----
+label: Apr
+----
+title: April 2024
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202405.pdf
+----
+label: May
+----
+title: May 2024
+----
+pages: 9
+#### hh-archived-issue ####
+file: hum202406.pdf
+----
+label: Jun
+----
+title: June 2024
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum202407.pdf
+----
+label: Jul
+----
+title: July 2024
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202408.pdf
+----
+label: Aug
+----
+title: August 2024
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202409.pdf
+----
+label: Sep
+----
+title: September 2024
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202410.pdf
+----
+label: Oct
+----
+title: October 2024
+----
+pages: 7
+#### hh-archived-issue ####
+file: hum202411.pdf
+----
+label: Nov
+----
+title: November 2024
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum202412.pdf
+----
+label: Dec
+----
+title: December 2024
+----
+pages: 12

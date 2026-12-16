@@ -35,3 +35,15 @@
 - Built site is about 963 MB, just under GitHub Pages' 1 GB limit. Committed and pushed.
 
 **Open:** The site is close to the 1 GB Pages limit; new newsletters or photos will eventually need the older PDFs hosted elsewhere (e.g. GitHub Releases or object storage).
+
+## 2026-12-16 — Move Ham Hum PDFs to a GitHub release
+
+**Request:** Set up hosting the newsletter PDFs outside GitHub Pages (to stay under the 1 GB limit).
+
+**Actions:**
+- Created release `ham-hums-archive` on `payne/LektorAARC` and uploaded all 672 PDFs (about 890 MB).
+- Added flow block `hh-archived-issue` (file, label, title, pages) and an `archived` field on `hh-year`; `archive_url` on the archive page points at the release download URL. PDFs attached to a year (new issues) still work and are listed after the archived ones (`templates/macros/hamhum.html`).
+- Wrote `tools/archive_hamhums.py`: moves PDFs that are in the release with the same size out of `content/` into the `archived` lists. Ran it: 672 moved, 0 kept.
+- Verified the archive page lists the same 672 issues, in the same order and with the same titles, as the original. Built site went from about 963 MB to 74 MB. Updated README and tools/README; committed and pushed.
+
+**Notes:** Release files download rather than open in the browser. The PDFs are still in git history (about 900 MB of the repo); removing them would require rewriting history, not done.

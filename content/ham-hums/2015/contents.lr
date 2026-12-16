@@ -1,1 +1,100 @@
 _model: hh-year
+---
+archived:
+
+#### hh-archived-issue ####
+file: hum201501.pdf
+----
+label: Jan
+----
+title: January 2015
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum201502.pdf
+----
+label: Feb
+----
+title: February 2015
+----
+pages: 9
+#### hh-archived-issue ####
+file: hum201503.pdf
+----
+label: Mar
+----
+title: March 2015
+----
+pages: 6
+#### hh-archived-issue ####
+file: hum201504.pdf
+----
+label: Apr
+----
+title: April 2015
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum201505.pdf
+----
+label: May
+----
+title: May 2015
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum201506.pdf
+----
+label: Jun
+----
+title: June 2015
+----
+pages: 16
+#### hh-archived-issue ####
+file: hum201507.pdf
+----
+label: Jul
+----
+title: July 2015
+----
+pages: 16
+#### hh-archived-issue ####
+file: hum201508.pdf
+----
+label: Aug
+----
+title: August 2015
+----
+pages: 16
+#### hh-archived-issue ####
+file: hum201509.pdf
+----
+label: Sep
+----
+title: September 2015
+----
+pages: 16
+#### hh-archived-issue ####
+file: hum201510.pdf
+----
+label: Oct
+----
+title: October 2015
+----
+pages: 16
+#### hh-archived-issue ####
+file: hum201511.pdf
+----
+label: Nov
+----
+title: November 2015
+----
+pages: 16
+#### hh-archived-issue ####
+file: hum201512.pdf
+----
+label: Dec
+----
+title: December 2015
+----
+pages: 20

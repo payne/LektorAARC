@@ -1,4 +1,5 @@
 {% extends "layout.html" %}
+{% from "macros/hamhum.html" import issue_links %}
 {% block title %}Ham Hums {{ this._id }} · Ak-Sar-Ben ARC{% endblock %}
 {% block body %}
 <div class="page-head wrap">
@@ -8,9 +9,7 @@
 <div class="wrap hh">
     <section class="hh-year">
         <ul>
-            {%- for issue in this.attachments %}
-            <li><a href="{{ issue|url }}" title="{{ issue.title }}{% if issue.pages %} · {{ issue.pages }} pages{% endif %}">{{ issue.label or issue._id }}</a></li>
-            {%- endfor %}
+                {{ issue_links(this, this.parent.archive_url|string) }}
         </ul>
     </section>
 </div>

@@ -1,1 +1,92 @@
 _model: hh-year
+---
+archived:
+
+#### hh-archived-issue ####
+file: hum202201.pdf
+----
+label: Jan
+----
+title: January 2022
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202202.pdf
+----
+label: Feb
+----
+title: February 2022
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202203.pdf
+----
+label: Mar
+----
+title: March 2022
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202204.pdf
+----
+label: Apr
+----
+title: April 2022
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202206.pdf
+----
+label: Jun
+----
+title: June 2022
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum202207.pdf
+----
+label: Jul
+----
+title: July 2022
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum202208.pdf
+----
+label: Aug
+----
+title: August 2022
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum202209.pdf
+----
+label: Sep
+----
+title: September 2022
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum202210.pdf
+----
+label: Oct
+----
+title: October 2022
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum202211.pdf
+----
+label: Nov
+----
+title: November 2022
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202212.pdf
+----
+label: Dec
+----
+title: December 2022
+----
+pages: 16

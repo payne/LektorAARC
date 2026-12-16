@@ -1,1 +1,100 @@
 _model: hh-year
+---
+archived:
+
+#### hh-archived-issue ####
+file: hum201201.pdf
+----
+label: Jan
+----
+title: January 2012
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum201202.pdf
+----
+label: Feb
+----
+title: February 2012
+----
+pages: 6
+#### hh-archived-issue ####
+file: hum201203.pdf
+----
+label: Mar
+----
+title: March 2012
+----
+pages: 6
+#### hh-archived-issue ####
+file: hum201204a.pdf
+----
+label: Apr
+----
+title: April 2012
+----
+pages: 6
+#### hh-archived-issue ####
+file: hum201205a.pdf
+----
+label: May
+----
+title: May 2012
+----
+pages: 6
+#### hh-archived-issue ####
+file: hum201206a.pdf
+----
+label: Jun
+----
+title: June 2012
+----
+pages: 6
+#### hh-archived-issue ####
+file: hum201207a.pdf
+----
+label: Jul
+----
+title: July 2012
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum201208a.pdf
+----
+label: Aug
+----
+title: August 2012
+----
+pages: 6
+#### hh-archived-issue ####
+file: hum201209a.pdf
+----
+label: Sep
+----
+title: September 2012
+----
+pages: 6
+#### hh-archived-issue ####
+file: hum201210a.pdf
+----
+label: Oct
+----
+title: October 2012
+----
+pages: 6
+#### hh-archived-issue ####
+file: hum201211a.pdf
+----
+label: Nov
+----
+title: November 2012
+----
+pages: 6
+#### hh-archived-issue ####
+file: hum201212a.pdf
+----
+label: Dec
+----
+title: December 2012
+----
+pages: 8

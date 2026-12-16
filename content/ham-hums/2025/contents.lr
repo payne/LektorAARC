@@ -1,1 +1,100 @@
 _model: hh-year
+---
+archived:
+
+#### hh-archived-issue ####
+file: hum202501.pdf
+----
+label: Jan
+----
+title: January 2025
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202502.pdf
+----
+label: Feb
+----
+title: February 2025
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202503.pdf
+----
+label: Mar
+----
+title: March 2025
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202504.pdf
+----
+label: Apr
+----
+title: April 2025
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202505.pdf
+----
+label: May
+----
+title: May 2025
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum202506.pdf
+----
+label: Jun
+----
+title: June 2025
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202507.pdf
+----
+label: Jul
+----
+title: July 2025
+----
+pages: 9
+#### hh-archived-issue ####
+file: hum202508.pdf
+----
+label: Aug
+----
+title: August 2025
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum202509.pdf
+----
+label: Sep
+----
+title: September 2025
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202510.pdf
+----
+label: Oct
+----
+title: October 2025
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202511.pdf
+----
+label: Nov
+----
+title: November 2025
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202512.pdf
+----
+label: Dec
+----
+title: December 2025
+----
+pages: 12

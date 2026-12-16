@@ -1,1 +1,100 @@
 _model: hh-year
+---
+archived:
+
+#### hh-archived-issue ####
+file: hum202001.pdf
+----
+label: Jan
+----
+title: January 2020
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202002.pdf
+----
+label: Feb
+----
+title: February 2020
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202003.pdf
+----
+label: Mar
+----
+title: March 2020
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202004.pdf
+----
+label: Apr
+----
+title: April 2020
+----
+pages: 12
+#### hh-archived-issue ####
+file: hum202005.pdf
+----
+label: May
+----
+title: May 2020
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum202006.pdf
+----
+label: Jun
+----
+title: June 2020
+----
+pages: 16
+#### hh-archived-issue ####
+file: hum202007.pdf
+----
+label: Jul
+----
+title: July 2020
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum202008.pdf
+----
+label: Aug
+----
+title: August 2020
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum202009.pdf
+----
+label: Sep
+----
+title: September 2020
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum202010.pdf
+----
+label: Oct
+----
+title: October 2020
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum202011.pdf
+----
+label: Nov
+----
+title: November 2020
+----
+pages: 8
+#### hh-archived-issue ####
+file: hum202012.pdf
+----
+label: Dec
+----
+title: December 2020
+----
+pages: 8
