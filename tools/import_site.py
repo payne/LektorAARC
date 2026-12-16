@@ -94,6 +94,13 @@ for slug in ['join', 'eswap']:
     main, head, title, lede = page_parts(s)
     extra = [str(c) for c in head.find_all(recursive=False) if c.name not in ('h1',) and 'lede' not in (c.get('class') or [])]
     rest = [str(c) for c in head.find_next_siblings()]
+    # Raw HTML can't use Lektor's URL resolver: make root links relative, and send
+    # eSwap posting (a server feature) to the contacts page.
+    def fix(h):
+        h = h.replace('href="/eswap/new">List it here</a>', 'href="/contacts">Contact an officer</a> to list it')
+        h = h.replace('href="/eswap/new"', 'href="/contacts"')
+        return re.sub(r'href="/([a-z-]+)"', r'href="../\1/"', h)
+    extra, rest = [fix(x) for x in extra], [fix(x) for x in rest]
     write(slug, [('_model', 'html-page'), ('title', title), ('lede', lede),
                  ('head_extra', '\n'.join(extra) or None), ('body', '\n\n'.join(rest))])
 
