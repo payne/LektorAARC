@@ -97,3 +97,9 @@
 - Committed and pushed `main` (deploys to GitHub Pages).
 
 **Notes:** The credit text says only what's known (Adam started the site and built the original). The page can be edited in the admin UI; the log itself comes from `claude-log.md`.
+
+## 2026-12-17 — Commit and push
+
+**Request:** Commit and push.
+
+**Actions:** Nothing was pending: the "About this site" change was already committed and pushed as `4f90da1` and is live. Committed and pushed this log entry only.
