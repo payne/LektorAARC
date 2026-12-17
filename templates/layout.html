@@ -10,6 +10,7 @@
   ('/ham-hums', 'Ham Hum newsletter'),
   ('/photos', 'Photos'),
   ('/videos', 'Videos'),
+  ('/about-this-site', 'About this site'),
 ] -%}
 {%- macro current(path) -%}
 {{ 'page' if this and (this.path == path or this.path.startswith(path ~ '/')) else 'false' }}
@@ -87,7 +88,8 @@
                     <a href="{{ '/past-presidents'|url }}">Past presidents</a><br />
                     <a href="{{ '/photos'|url }}">Photos</a> · <a href="{{ '/videos'|url }}">Videos</a><br />
                     <a href="{{ '/ham-hums'|url }}">Ham Hum newsletter archive</a><br />
-                    <a href="{{ '/new-ham-faq'|url }}">New ham FAQ</a>
+                    <a href="{{ '/new-ham-faq'|url }}">New ham FAQ</a><br />
+                    <a href="{{ '/about-this-site'|url }}">About this site</a> · <a href="https://github.com/payne/LektorAARC">Source on GitHub</a>
                 </p>
             </div>
             <div>

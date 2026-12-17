@@ -357,6 +357,41 @@ table.data tr.is-club td { background: var(--gold-soft); font-weight: 600; }
 .feature-repeater .freq { font-family: var(--mono); font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
 .feature-repeater .freq span { font-size: 1rem; opacity: .8; }
 
+/* About this site: the Claude log table */
+.claude-log { margin-bottom: 3rem; }
+.claude-log .section-head { border-bottom: 3px solid var(--gold); margin-bottom: .75rem; }
+.claude-log .section-head h2 { margin-bottom: .4rem; }
+.log-toolbar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 1rem 0; }
+.log-toolbar input, .log-toolbar select {
+  font: inherit; font-size: .95rem; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 8px; padding: .55rem .75rem;
+}
+.log-toolbar input { flex: 1 1 260px; min-width: 200px; }
+.log-toolbar select { max-width: 100%; flex: 0 1 18rem; }
+.log-toolbar .button { margin: 0; padding: .45rem 1rem; }
+.log-count { margin-left: auto; color: var(--ink-soft); font-size: .88rem; }
+.log-table td:first-child { color: var(--ink-soft); width: 2.5rem; text-align: right; }
+.log-table .log-date { white-space: nowrap; width: 7.5rem; }
+.log-table tbody tr:hover td { background: var(--green-100); }
+.log-table tbody tr:target td { background: var(--gold-soft); }
+.log-entry > summary { cursor: pointer; font-weight: 650; color: var(--link); list-style: none; display: flex; gap: .5rem; }
+.log-entry > summary::-webkit-details-marker { display: none; }
+.log-entry > summary::before { content: "▸"; color: var(--green-700); transition: transform .15s; }
+.log-entry[open] > summary::before { transform: rotate(90deg); }
+.log-body { margin: .5rem 0 .25rem 1.1rem; font-size: .93rem; }
+.log-body > * { max-width: 70ch; }
+.log-body p { margin: .4rem 0; }
+.log-body ul { margin: .25rem 0 .5rem; padding-left: 1.2rem; }
+.log-body li { margin-bottom: .25rem; }
+.log-body code { font-family: var(--mono); font-size: .88em; background: var(--green-100); padding: 0 .3em; border-radius: 4px; overflow-wrap: anywhere; }
+.log-body pre { overflow-x: auto; background: var(--green-100); padding: .6rem .8rem; border-radius: 8px; }
+.log-body mark { background: var(--gold-soft); color: inherit; }
+@media (max-width: 600px) {
+  .log-table th:first-child, .log-table td:first-child { display: none; }
+  .log-table .log-date { width: auto; font-size: .82rem; padding-right: .25rem; }
+  .log-count { margin-left: 0; }
+}
+
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
 .chips a {
   border: 1px solid var(--line);

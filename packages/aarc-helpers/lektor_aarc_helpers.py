@@ -5,6 +5,8 @@
   ``assets/data/`` (meetings, events, repeaters, nets) so the build renders
   them too. ``assets/js/site.js`` renders the same files again in the
   browser, with the visitor's date; keep the two in step.
+* ``claude_log()``: the entries of ``claude-log.md``, newest first, for the
+  "About this site" page.
 * Markdown headings get an ``id``: either an explicit ``{#anchor}`` at the
   end of the heading text, or a slug of the heading text. This keeps the
   in-page links (``/history#the-1950s``) of the original site working.
@@ -67,6 +69,31 @@ def meeting_program(meeting):
     return topic or speaker
 
 
+_LOG_HEADING = re.compile(r"^##\s+(\d{4}-\d{2}-\d{2})\s*[—–-]\s*(.*?)\s*$")
+
+
+def parse_claude_log(text):
+    """``## YYYY-MM-DD — Title`` sections of the log as dicts (date, title, slug, body), file order."""
+    entries, current, fence = [], None, False
+    for line in text.splitlines():
+        if line.lstrip().startswith(("```", "~~~")):
+            fence = not fence
+        match = None if fence else _LOG_HEADING.match(line)
+        if match:
+            current = {"date": match.group(1), "title": match.group(2), "body": []}
+            entries.append(current)
+        elif current is not None:
+            current["body"].append(line)
+    seen = {}
+    for n, e in enumerate(entries, 1):
+        e["body"] = "\n".join(e["body"]).strip()
+        e["number"] = n
+        slug = "log-%s-%s" % (e["date"], _slugify(e["title"]))
+        seen[slug] = seen.get(slug, 0) + 1
+        e["slug"] = slug if seen[slug] == 1 else "%s-%d" % (slug, seen[slug])
+    return entries
+
+
 class AarcHelpersPlugin(Plugin):
     name = "AARC helpers"
     description = "Build-date global and heading anchors for the AARC site."
@@ -77,6 +104,16 @@ class AarcHelpersPlugin(Plugin):
         self.env.jinja_env.globals["site_data"] = self.site_data
         self.env.jinja_env.globals["agenda_items"] = self.agenda_items
         self.env.jinja_env.globals["meeting_program"] = meeting_program
+        self.env.jinja_env.globals["claude_log"] = self.claude_log
+
+    def claude_log(self):
+        """Entries of claude-log.md (project root), newest first."""
+        path = os.path.join(self.env.root_path, "claude-log.md")
+        ctx = get_ctx()
+        if ctx is not None:
+            ctx.record_dependency(path)
+        with open(path, encoding="utf-8") as f:
+            return list(reversed(parse_claude_log(f.read())))
 
     def site_data(self, name):
         """The parsed contents of ``assets/data/<name>.json``."""

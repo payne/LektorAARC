@@ -84,3 +84,16 @@
 **Request:** Approve committing and pushing the JSON-driven meetings/events/repeaters change.
 
 **Actions:** Committed all changes from the previous entry and pushed `main` (triggers the GitHub Pages deploy).
+
+## 2026-12-17 — "About this site" page with history, credit and the Claude log
+
+**Request:** Add an "About this site" item under the About menu that points to the GitHub repo, gives a bit of the site's history with full credit to Adam KD0MMO for starting it, and has a table of Claude interactions similar in style to https://payne.github.io/os/#log.
+
+**Actions:**
+- New page `/about-this-site/` (model `site-about`, template `templates/site-about.html`, content `content/about-this-site/contents.lr`): credit to Adam, KD0MMO, for starting the club website (the original at aarc.runasp.net, whose pages, newsletter archive, photos and calendar were carried over); a short history of this static version (Lektor, GitHub Pages, Claude Code); links to the GitHub repo, the README's list of differences, issues and the Ham Hum release.
+- The Claude log is a table (#, date, entry), newest first, built from `claude-log.md` by a new plugin helper `claude_log()` (rebuilds when the log changes). Each entry expands to its request and actions. `site.js` adds, like the `os` log page: a search box (opens matching entries), a jump list, "Expand all", an entry count, and links to an entry by `#log-<date>-<title>`.
+- Added the item to the About menu and "About this site · Source on GitHub" to the footer; styles in `site.css`.
+- Built and checked in headless Chromium (desktop and phone widths, search and expand).
+- Committed and pushed `main` (deploys to GitHub Pages).
+
+**Notes:** The credit text says only what's known (Adam started the site and built the original). The page can be edited in the admin UI; the log itself comes from `claude-log.md`.

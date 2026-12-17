@@ -1,0 +1,39 @@
+_model: site-about
+---
+title: About this site
+---
+lede: How this website came to be, where its source code lives, and a log of the work done on it with Claude.
+---
+body:
+
+## Credit where it's due {#credit}
+
+The Ak-Sar-Ben Amateur Radio Club website was started by **Adam, KD0MMO**. He built the
+original site at [aarc.runasp.net](https://aarc.runasp.net/). The pages, the Ham Hum
+newsletter archive, the photo albums and the calendar you see here were all carried over from
+his site; this version would not exist without his work. Thank you, Adam.
+
+## This version {#this-version}
+
+In December 2026 the site was converted into a static website, built with
+[Lektor](https://www.getlektor.com/) and hosted free on
+[GitHub Pages](https://pages.github.com/). A static site has no server to run or patch:
+the pages are built once from plain files, and the build runs again every time something
+changes. The conversion and later changes were made with the help of
+[Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant. Every
+request and what was done about it is recorded in the log below.
+
+A few things the original did on its server work differently here (the contact form,
+newsletter search and eSwap listings); the
+[README](https://github.com/payne/LektorAARC#differences-from-the-original-site) lists them.
+
+## Source code {#source}
+
+Everything is on GitHub at **[github.com/payne/LektorAARC](https://github.com/payne/LektorAARC)**:
+the pages, the templates, the data files for meetings, events and repeaters, and the
+[Claude log](https://github.com/payne/LektorAARC/blob/main/claude-log.md). Suggestions and fixes
+are welcome as [issues](https://github.com/payne/LektorAARC/issues) or pull requests.
+The Ham Hum scans are stored as files of a
+[GitHub release](https://github.com/payne/LektorAARC/releases/tag/ham-hums-archive).
+---
+log_intro: Every interaction with Claude on this site, newest first, from [`claude-log.md`](https://github.com/payne/LektorAARC/blob/main/claude-log.md) in the repository. Open an entry to read the request and what was done.

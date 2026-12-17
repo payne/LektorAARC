@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+{% from "macros/page.html" import page_head %}
+{% block body %}
+{{ page_head(this.title, this.lede) }}
+<article class="wrap prose">
+    {{ this.body }}
+</article>
+
+{#- Entries come from claude-log.md (see claude_log() in packages/aarc-helpers); assets/js/site.js
+    adds the search box, the jump list and "Expand all". #}
+{%- set log = claude_log() %}
+<section class="wrap claude-log" aria-labelledby="claude-log" data-claude-log>
+    <div class="section-head">
+        <h2 id="claude-log">Claude log</h2>
+        <a href="https://github.com/payne/LektorAARC/blob/main/claude-log.md">Whole file ↗</a>
+    </div>
+    <div class="small">{{ this.log_intro }}</div>
+    <div class="log-toolbar" hidden>
+        <input type="search" class="log-search" placeholder="Search the log…" aria-label="Search the log" />
+        <select class="log-jump" aria-label="Jump to an entry">
+            <option value="">Jump to…</option>
+            {%- for e in log %}
+            <option value="{{ e.slug }}">{{ e.date }} — {{ e.title }}</option>
+            {%- endfor %}
+        </select>
+        <button type="button" class="button button-secondary log-expand">Expand all</button>
+        <span class="log-count" aria-live="polite">{{ log|length }} entries</span>
+    </div>
+    <div class="table-scroll">
+        <table class="data log-table">
+            <thead>
+                <tr><th scope="col">#</th><th scope="col">Date</th><th scope="col">Request and what was done</th></tr>
+            </thead>
+            <tbody>
+                {%- for e in log %}
+                <tr id="{{ e.slug }}">
+                    <td class="mono">{{ e.number }}</td>
+                    <td class="mono log-date"><time datetime="{{ e.date }}">{{ e.date }}</time></td>
+                    <td>
+                        <details class="log-entry">
+                            <summary>{{ e.title }}</summary>
+                            <div class="log-body prose">{{ e.body|markdown }}</div>
+                        </details>
+                    </td>
+                </tr>
+                {%- endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="log-empty callout" hidden>No entries match.</p>
+</section>
+{% endblock %}

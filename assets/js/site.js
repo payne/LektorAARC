@@ -240,3 +240,53 @@ document.querySelectorAll(".nav-menu").forEach((menu) => {
     }).catch(fail(box));
   });
 })();
+
+// About this site: search, jump list and "Expand all" for the Claude log table (the entries are
+// rendered by the build from claude-log.md; without this script they are a plain table).
+document.querySelectorAll("[data-claude-log]").forEach((box) => {
+  const toolbar = box.querySelector(".log-toolbar");
+  const search = box.querySelector(".log-search");
+  const jump = box.querySelector(".log-jump");
+  const expand = box.querySelector(".log-expand");
+  const count = box.querySelector(".log-count");
+  const empty = box.querySelector(".log-empty");
+  const rows = [...box.querySelectorAll("tbody tr")].map((tr) => ({ tr, details: tr.querySelector("details"), text: tr.textContent.toLowerCase() }));
+  toolbar.hidden = false;
+
+  const filter = () => {
+    const q = search.value.toLowerCase().trim();
+    let shown = 0;
+    for (const r of rows) {
+      const hit = !q || r.text.includes(q);
+      r.tr.hidden = !hit;
+      if (hit) shown++;
+      if (q) r.details.open = hit;   // a search opens the entries that match
+    }
+    count.textContent = q ? `${shown} of ${rows.length} match` : `${rows.length} entries`;
+    empty.hidden = shown > 0;
+  };
+  search.addEventListener("input", filter);
+  search.addEventListener("keydown", (e) => { if (e.key === "Escape") { search.value = ""; filter(); } });
+
+  const open = (id) => {
+    const row = rows.find((r) => r.tr.id === id);
+    if (!row) return;
+    if (row.tr.hidden) { search.value = ""; filter(); }
+    row.details.open = true;
+    row.tr.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  jump.addEventListener("change", () => {
+    if (!jump.value) return;
+    history.replaceState(null, "", `#${jump.value}`);
+    open(jump.value);
+    jump.value = "";
+  });
+  // A link to an entry (#log-2026-12-17-…) opens it.
+  if (location.hash.startsWith("#log-")) open(decodeURIComponent(location.hash.slice(1)));
+
+  expand.addEventListener("click", () => {
+    const opening = expand.textContent === "Expand all";
+    rows.filter((r) => !r.tr.hidden).forEach((r) => (r.details.open = opening));
+    expand.textContent = opening ? "Collapse all" : "Expand all";
+  });
+});
