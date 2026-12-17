@@ -357,6 +357,22 @@ table.data tr.is-club td { background: var(--gold-soft); font-weight: 600; }
 .feature-repeater .freq { font-family: var(--mono); font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
 .feature-repeater .freq span { font-size: 1rem; opacity: .8; }
 
+/* About this site: version facts */
+.site-version { margin-bottom: 3rem; }
+.site-version h2 { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.version-facts { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.25rem; margin: 0 0 1rem; }
+.version-facts dt { font-weight: 650; color: var(--ink-soft); }
+.version-facts dd { margin: 0; }
+
+/* "A newer version is available" dialog */
+.update-dialog { border: 0; border-top: 6px solid var(--gold); border-radius: var(--radius); padding: 1.5rem; max-width: min(28rem, calc(100vw - 2rem));
+  background: var(--card); color: var(--ink); box-shadow: 0 10px 40px rgb(0 0 0 / 30%); }
+.update-dialog::backdrop { background: rgb(15 61 29 / 45%); }
+.update-dialog h2 { margin: 0 0 .5rem; font-size: 1.3rem; }
+.update-dialog p { margin: 0 0 1rem; }
+.update-dialog .actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; margin: 0; }
+.update-dialog .button { margin: 0; }
+
 /* About this site: the Claude log table */
 .claude-log { margin-bottom: 3rem; }
 .claude-log .section-head { border-bottom: 3px solid var(--gold); margin-bottom: .75rem; }

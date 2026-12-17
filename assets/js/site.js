@@ -290,3 +290,107 @@ document.querySelectorAll("[data-claude-log]").forEach((box) => {
     expand.textContent = opening ? "Collapse all" : "Expand all";
   });
 });
+
+// ---------------------------------------------------------------------------------------------
+// Installable app (PWA) and staying up to date. sw.js saves pages for offline use (pages and data
+// are always fetched fresh when online). Each build writes version.json with its git commit; this
+// page knows the commit it was built from (<meta name="site-version">). When they differ, a newer
+// version has been deployed: ask the visitor to reload. Checked on load, every 10 minutes, and when
+// the tab or app comes back into view.
+(() => {
+  const meta = document.querySelector('meta[name="site-version"]');
+  if (!meta) return;
+  const current = meta.content;
+  const status = document.querySelector(".version-status");
+  const say = (text) => { if (status) status.textContent = text; };
+  let registration = null;
+
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    navigator.serviceWorker.register(meta.dataset.sw).then((r) => { registration = r; }).catch((err) => console.warn("Service worker:", err));
+  }
+
+  const reload = async () => {
+    try { await registration?.update(); } catch { /* offline: reload anyway */ }
+    location.reload();
+  };
+
+  let dialog = null;
+  const offer = (latest) => {
+    if (!window.HTMLDialogElement) { say(`A newer version (${latest.commit}) is available. Reload the page to see it.`); return; }
+    if (!dialog) {
+      dialog = document.createElement("dialog");
+      dialog.className = "update-dialog";
+      dialog.setAttribute("aria-labelledby", "update-title");
+      dialog.innerHTML = `
+        <h2 id="update-title">This site has been updated</h2>
+        <p class="update-text"></p>
+        <p class="actions">
+          <button type="button" class="button button-secondary" value="later">Later</button>
+          <button type="button" class="button" value="reload">Reload now</button>
+        </p>`;
+      dialog.querySelector('[value="later"]').addEventListener("click", () => {
+        sessionStorage.setItem("aarc-update-later", dialog.dataset.commit);   // don't ask again for this version in this tab
+        dialog.close();
+      });
+      dialog.querySelector('[value="reload"]').addEventListener("click", reload);
+      document.body.append(dialog);
+    }
+    dialog.dataset.commit = latest.commit;
+    dialog.querySelector(".update-text").textContent =
+      `A newer version was published ${latest.updated_central || ""}. Reload to see the latest pages, meetings and events.`;
+    if (!dialog.open) dialog.showModal();
+  };
+
+  let checking = false;
+  const check = async ({ manual = false } = {}) => {
+    if (checking || (!manual && !navigator.onLine)) return;
+    checking = true;
+    try {
+      const url = new URL(meta.dataset.check, location.href);
+      url.searchParams.set("t", Date.now());   // past every cache, including GitHub's
+      const r = await fetch(url, { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      const latest = await r.json();
+      if (latest.commit === current) {
+        say(`You have the latest version (checked ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}).`);
+      } else {
+        say(`A newer version (${latest.commit}, ${latest.updated_central}) is available.`);
+        if (manual || sessionStorage.getItem("aarc-update-later") !== latest.commit) offer(latest);
+      }
+    } catch (err) {
+      say("Couldn't check for a newer version (offline?).");
+      if (manual) console.warn("Version check:", err);
+    } finally {
+      checking = false;
+    }
+  };
+
+  check();
+  setInterval(check, 10 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); });
+  window.addEventListener("online", () => check());
+
+  // About this site: "Check for updates" and "Reload the whole site" (forget the saved copy and the
+  // service worker, then load everything from the server).
+  const checkButton = document.querySelector(".js-check-update");
+  if (checkButton) {
+    checkButton.hidden = false;
+    checkButton.addEventListener("click", () => { say("Checking…"); check({ manual: true }); });
+  }
+  const full = document.querySelector(".js-full-reload");
+  if (full) {
+    full.hidden = false;
+    document.querySelector(".js-full-reload-note").hidden = false;
+    full.addEventListener("click", async () => {
+      full.disabled = true;
+      full.textContent = "Reloading…";
+      try {
+        if ("serviceWorker" in navigator) await Promise.all((await navigator.serviceWorker.getRegistrations()).map((r) => r.unregister()));
+        if ("caches" in window) await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+      } finally {
+        sessionStorage.removeItem("aarc-update-later");
+        location.reload();
+      }
+    });
+  }
+})();

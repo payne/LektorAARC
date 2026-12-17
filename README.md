@@ -22,7 +22,7 @@ worked out from the date of the build. Meetings and events are also re-checked i
 | `content/` | Pages (`contents.lr`), Ham Hum PDFs and photos |
 | `models/`, `flowblocks/` | Content models / repeatable blocks used by the admin UI |
 | `templates/` | Jinja2 templates (`layout.html` holds the header, menu and footer) |
-| `assets/` | CSS, JS, logo, favicon (copied as-is) |
+| `assets/` | CSS, JS, logo, favicon, app manifest and icons (copied as-is) |
 | `assets/data/*.json` | Meetings, events, repeaters and nets (see [Data files](#data-files)) |
 | `packages/aarc-helpers/` | Local plugin: `today()` and the JSON data helpers in templates, `passed_event` test, heading anchors |
 
@@ -60,6 +60,20 @@ meeting and the calendar move on by themselves after a meeting has passed, witho
 the nets list marks today's day. Items are sorted by date and then by the first time in `time`.
 The Jinja side is in `templates/macros/agenda.html` and `packages/aarc-helpers`; keep it in step
 with `site.js` when changing what is shown.
+
+## App (PWA) and updates
+
+The site can be installed as an app (`assets/manifest.webmanifest`, icons in `assets/icons/`), and a
+service worker (`templates/sw.js`, built to `/sw.js`) keeps a copy of the main pages, data and styles so
+they work offline. Pages and JSON are always fetched fresh when online; styles, scripts and pictures are
+served from the saved copy (their URLs change when they do), and the saved copy is replaced on every
+deploy because its cache is named after the git commit.
+
+Each build writes `/version.json` (commit, commit time in Central time) and puts the commit in every
+page (`<meta name="site-version">`). `assets/js/site.js` checks `version.json` on load, every 10 minutes
+and when the tab comes back into view; if the commit differs, it offers to reload. The "About this
+site" page shows the last update and commit, and has "Check for updates" and "Reload the whole site"
+(which clears the service worker and saved copy). A build with uncommitted changes is marked `-dirty`.
 
 ## Ham Hum PDFs (GitHub release)
 

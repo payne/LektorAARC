@@ -103,3 +103,17 @@
 **Request:** Commit and push.
 
 **Actions:** Nothing was pending: the "About this site" change was already committed and pushed as `4f90da1` and is live. Committed and pushed this log entry only.
+
+## 2026-12-17 — Installable app (PWA), update notice, and version info
+
+**Request:** Make as much of the site as possible a PWA, automatically notice when the site has changed on the server and pop up a dialog offering to reload. On "About this site", add a button to totally reload the site and show the last update time (Central time) and the short git hash of the last commit.
+
+**Actions:**
+- PWA: `assets/manifest.webmanifest`, icons made from the club shield (`assets/icons/`: 192, 512, maskable 512, Apple touch icon), manifest/theme-color/apple-touch-icon tags in `layout.html`.
+- Service worker `templates/sw.js`, built to `/sw.js` by a hidden content page (`content/service-worker`, model `generated`). Cache named after the commit (replaced on each deploy). Precaches the main pages, the JSON data, CSS/JS and icons. Pages and JSON are network-first (revalidated past the HTTP cache), with an offline page when nothing is saved. Styles, scripts and pictures are cache-first (their URLs carry a content hash). PDFs, `version.json` and `sw.js` are never cached.
+- Update notice: plugin helper `site_version()` (git short/full hash, commit time in Central via zoneinfo, `-dirty` for uncommitted local builds); `/version.json` built from it (`content/version`); every page carries `<meta name="site-version">`. `site.js` checks version.json on load, every 10 minutes, on returning to the tab and on reconnecting. A newer commit shows a dialog ("This site has been updated", Reload now / Later; Later holds for that version in the tab).
+- About this site: new "Site version" section with last updated (Central), commit (linked to GitHub), live status, "Check for updates" and "Reload the whole site" (unregisters the service worker, deletes caches, reloads).
+- README: "App (PWA) and updates" section.
+- Tested in headless Chromium driven over the DevTools protocol: the worker registers and controls the page, 21 entries precached; with `version.json` changed to another commit the dialog opens with the right text and "Later" closes it; with the server stopped, saved pages (/repeaters/, /events/) load and an unsaved one shows the offline page; "Reload the whole site" clears the caches and reloads.
+
+**Open:** Committed and pushed after approval.

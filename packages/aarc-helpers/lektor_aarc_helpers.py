@@ -7,6 +7,9 @@
   browser, with the visitor's date; keep the two in step.
 * ``claude_log()``: the entries of ``claude-log.md``, newest first, for the
   "About this site" page.
+* ``site_version()``: the git commit being built and its date in Central time.
+  Used by ``version.json`` (polled by pages to notice a new deploy), ``sw.js``
+  (the service worker's cache is named after the commit) and "About this site".
 * Markdown headings get an ``id``: either an explicit ``{#anchor}`` at the
   end of the heading text, or a slug of the heading text. This keeps the
   in-page links (``/history#the-1950s``) of the original site working.
@@ -15,6 +18,7 @@ import datetime
 import json
 import os
 import re
+import subprocess
 
 from lektor.context import get_ctx
 from lektor.pluginsystem import Plugin
@@ -94,6 +98,27 @@ def parse_claude_log(text):
     return entries
 
 
+CENTRAL = "America/Chicago"
+
+
+def _git(root, *args):
+    try:
+        out = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, timeout=10, check=True)
+        return out.stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def _central(moment):
+    """ "December 17, 2026 at 8:42 AM CST" """
+    from zoneinfo import ZoneInfo  # pylint: disable=import-outside-toplevel
+
+    local = moment.astimezone(ZoneInfo(CENTRAL))
+    return "%s %d, %d at %d:%02d %s %s" % (
+        local.strftime("%B"), local.day, local.year, (local.hour % 12) or 12, local.minute,
+        "AM" if local.hour < 12 else "PM", local.tzname())
+
+
 class AarcHelpersPlugin(Plugin):
     name = "AARC helpers"
     description = "Build-date global and heading anchors for the AARC site."
@@ -105,6 +130,31 @@ class AarcHelpersPlugin(Plugin):
         self.env.jinja_env.globals["agenda_items"] = self.agenda_items
         self.env.jinja_env.globals["meeting_program"] = meeting_program
         self.env.jinja_env.globals["claude_log"] = self.claude_log
+        self.env.jinja_env.globals["site_version"] = self.site_version
+
+    def site_version(self):
+        """The commit being built: short and full hash, commit time (ISO and Central), build time."""
+        if getattr(self, "_version", None) is None:
+            root = self.env.root_path
+            full = _git(root, "rev-parse", "HEAD")
+            committed = _git(root, "log", "-1", "--format=%cI")
+            # Uncommitted changes (a local build) are marked, so the version differs from the deployed one.
+            dirty = bool(_git(root, "status", "--porcelain", "--untracked-files=no"))
+            now = datetime.datetime.now(datetime.timezone.utc)
+            moment = datetime.datetime.fromisoformat(committed) if committed else now
+            short = full[:7] if full else "unknown"
+            self._version = {
+                "commit": short + ("-dirty" if dirty else ""),
+                "commit_full": full,
+                "commit_url": "https://github.com/payne/LektorAARC/commit/" + full if full else "",
+                "updated": moment.isoformat(),
+                "updated_central": _central(moment),
+                "built": now.replace(microsecond=0).isoformat(),
+            }
+        return self._version
+
+    def on_before_build_all(self, builder, **extra):
+        self._version = None  # the server rebuilds after commits: look again
 
     def claude_log(self):
         """Entries of claude-log.md (project root), newest first."""

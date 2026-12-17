@@ -6,6 +6,27 @@
     {{ this.body }}
 </article>
 
+{%- set v = site_version() %}
+<section class="wrap site-version" aria-labelledby="site-version">
+    <h2 id="site-version">Site version</h2>
+    <dl class="version-facts">
+        <dt>Last updated</dt>
+        <dd><time datetime="{{ v.updated }}">{{ v.updated_central }}</time></dd>
+        <dt>Commit</dt>
+        <dd class="mono">{% if v.commit_url %}<a href="{{ v.commit_url }}">{{ v.commit }}</a>{% else %}{{ v.commit }}{% endif %}</dd>
+        <dt>Status</dt>
+        <dd class="version-status" aria-live="polite">The site checks for a newer version while it's open.</dd>
+    </dl>
+    <p>
+        <button type="button" class="button button-secondary js-check-update" hidden>Check for updates</button>
+        <button type="button" class="button js-full-reload" hidden>Reload the whole site</button>
+    </p>
+    <p class="small js-full-reload-note" hidden>
+        “Reload the whole site” clears the copy of the site saved in this browser (for offline use) and loads
+        everything fresh from the server. Use it if a page looks out of date.
+    </p>
+</section>
+
 {#- Entries come from claude-log.md (see claude_log() in packages/aarc-helpers); assets/js/site.js
     adds the search box, the jump list and "Expand all". #}
 {%- set log = claude_log() %}

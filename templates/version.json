@@ -1,0 +1,2 @@
+{#- Polled by assets/js/site.js: when "commit" differs from the page's own, a newer version is deployed. -#}
+{{ site_version()|tojson(indent=2) }}

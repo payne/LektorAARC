@@ -24,6 +24,11 @@
     <title>{% block title %}{{ this.title }} · Ak-Sar-Ben ARC{% endblock %}</title>
     <meta name="description" content="The Ak-Sar-Ben Amateur Radio Club has served Omaha hams since 1945. Meetings, license help, the K0USA repeater, and public service events." />
     <link rel="icon" href="{{ '/favicon.ico'|asseturl }}" />
+    <link rel="manifest" href="{{ '/manifest.webmanifest'|url }}" />
+    <link rel="apple-touch-icon" href="{{ '/icons/apple-touch-icon.png'|url }}" />
+    <meta name="theme-color" content="#15502a" />
+    {#- The commit this page was built from; site.js compares it with version.json to notice a new deploy. #}
+    <meta name="site-version" content="{{ site_version().commit }}" data-check="{{ '/version.json'|url }}" data-sw="{{ '/sw.js'|url }}" />
     <link rel="stylesheet" href="{{ '/css/site.css'|asseturl }}" />
     <script>document.documentElement.className = "js";</script>
     <script src="{{ '/js/site.js'|asseturl }}" defer></script>

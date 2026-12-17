@@ -1,0 +1,15 @@
+{
+  "name": "Ak-Sar-Ben Amateur Radio Club",
+  "short_name": "AARC",
+  "description": "Meetings, license help, repeaters and nets, and the Ham Hum archive of the Ak-Sar-Ben Amateur Radio Club, Omaha.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f6",
+  "theme_color": "#15502a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
