@@ -4,12 +4,9 @@
 {% block body %}
 {{ page_head(this.title, this.lede) }}
 <div class="wrap">
-    {%- set upcoming = this.children.filter(F.date >= today()).all() %}
-    {%- if upcoming %}
-    {{ agenda(upcoming) }}
-    {%- else %}
-    <p class="callout">No upcoming events are listed right now.</p>
-    {%- endif %}
+    {#- Meetings come from assets/data/meetings.json, other events from assets/data/events.json. #}
+    {%- set upcoming = agenda_items()|selectattr('date', 'ge', today())|list %}
+    {{ agenda(upcoming, empty='No upcoming events are listed right now.') }}
     {%- if this.footer %}
     <div class="small">{{ this.footer }}</div>
     {%- endif %}

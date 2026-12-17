@@ -1,45 +1,50 @@
 {% extends "layout.html" %}
 {% from "macros/page.html" import page_head %}
+{#- Tables come from assets/data/repeaters.json and assets/data/nets.json. The build renders them;
+    assets/js/site.js renders them again in the browser (data-repeaters, data-nets). #}
 {% block body %}
-{%- set data = bag('repeaters') %}
+{%- set bands = site_data('repeaters') %}
+{%- set nets = site_data('nets') %}
 {{ page_head(this.title, this.lede) }}
 <div class="wrap">
     {{ this.feature }}
 
-    <nav class="chips" aria-label="Jump to">
-        {%- for band in data.bands %}
-        <a href="#band-{{ band.id }}">{{ band.name }}</a>
-        {%- endfor %}
-        <a href="#nets">Weekly nets</a>
-    </nav>
+    <div data-repeaters="{{ '/data/repeaters.json'|url }}">
+        <nav class="chips" aria-label="Jump to">
+            {%- for band in bands %}
+            <a href="#band-{{ band.id }}">{{ band.name }}</a>
+            {%- endfor %}
+            <a href="#nets">Weekly nets</a>
+        </nav>
 
-    {%- for band in data.bands %}
-    <h2 id="band-{{ band.id }}">{{ band.name }}</h2>
-    <div class="table-scroll">
-        <table class="data">
-            <thead>
-                <tr><th>Output</th><th>Offset</th><th>Call</th><th>Tone</th><th>Sponsor</th><th>Notes</th></tr>
-            </thead>
-            <tbody>
-                {%- for r in band.repeaters %}
-                <tr class="{{ 'is-club' if r.club }}">
-                    <td class="mono">{{ r.output }}</td>
-                    <td class="mono">{{ r.offset }}</td>
-                    <td class="mono">{{ r.call }}</td>
-                    <td class="mono">{{ r.tone }}</td>
-                    <td>{{ r.sponsor }}</td>
-                    <td>{{ r.notes }}</td>
-                </tr>
-                {%- endfor %}
-            </tbody>
-        </table>
+        {%- for band in bands %}
+        <h2 id="band-{{ band.id }}">{{ band.name }}</h2>
+        <div class="table-scroll">
+            <table class="data">
+                <thead>
+                    <tr><th>Output</th><th>Offset</th><th>Call</th><th>Tone</th><th>Sponsor</th><th>Notes</th></tr>
+                </thead>
+                <tbody>
+                    {%- for r in band.repeaters %}
+                    <tr class="{{ 'is-club' if r.club }}">
+                        <td class="mono">{{ r.output }}</td>
+                        <td class="mono">{{ r.offset }}</td>
+                        <td class="mono">{{ r.call }}</td>
+                        <td class="mono">{{ r.tone }}</td>
+                        <td>{{ r.sponsor }}</td>
+                        <td>{{ r.notes }}</td>
+                    </tr>
+                    {%- endfor %}
+                </tbody>
+            </table>
+        </div>
+        {%- endfor %}
     </div>
-    {%- endfor %}
 
     <h2 id="nets">Weekly nets</h2>
     {{ this.nets_intro }}
-    <div class="nets">
-        {%- for day in data.nets %}
+    <div class="nets" data-nets="{{ '/data/nets.json'|url }}">
+        {%- for day in nets %}
         <section>
             <h3>{{ day.day }}</h3>
             <ul>

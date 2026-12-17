@@ -65,3 +65,22 @@
 **Request:** Does the GitHub account have a total storage quota across repos?
 
 **Answer (from GitHub Docs):** No overall cap on ordinary git repository storage. Limits are per repository (recommended under 1 GB, strongly under 5 GB, 10 GB on disk; files 100 MB max; pushes 2 GB max) and per feature: release files under 2 GiB each, up to 1,000 per release, no total or bandwidth limit; Pages sites 1 GB. Account-wide allowances exist only for Git LFS (10 GiB storage + 10 GiB bandwidth on Free) and Packages + Actions artifacts (500 MB shared, private repos). This project uses none of the metered ones: public repo, no LFS, PDFs in a release (about 0.9 GB), repo about 50 MB, Pages site 74 MB. No files changed.
+
+## 2026-12-17 — Drive meetings, events, repeaters and nets from JSON files
+
+**Request:** Add JavaScript so tables and lists are driven by JSON files: a `meetings.json` (topic, speaker, date) that the home page uses to show the next meeting automatically, `/events` driven by `events.json`, `/repeaters` by `repeaters.json` and `nets.json`.
+
+**Actions:**
+- New `assets/data/` (served at `/data/`): `meetings.json` (`defaults` + `meetings` with date/topic/speaker), `events.json` (non-club events), `repeaters.json` (bands), `nets.json` (days). Generated from the old `content/events/*` records and `databags/repeaters.json`, which were removed along with `models/event.ini` and `templates/event.html` (`events.ini` children disabled).
+- `assets/js/site.js`: fetches the JSON (`cache: no-cache`) and renders the home "Next meeting" card, the agendas on the home page and `/events` (meetings + events merged, sorted by date/time, past ones dropped using the visitor's date), the repeater tables with jump links, and the nets (today's day marked). Text is inserted as text, never HTML.
+- Build-time fallback: plugin helpers `site_data()`, `agenda_items()`, `meeting_program()` render the same JSON in the templates (`home.html`, `events.html`, `repeaters.html`, `macros/agenda.html`), so pages work without JS. The meeting card is now always rendered (hidden when there's no meeting).
+- CSS: global `[hidden]` rule, "today" style for nets. README gains a "Data files" section; workflow comment updated.
+- Verified: built with Lektor; rendered pages in headless Chromium and compared JS output with the build output (identical apart from the intended "Today" marker, after fixing a weekday/month order bug in the card date). Tested roll-forward by making the January meeting past in a copy of the build: the card switched to Feb 12 and past events dropped off.
+
+**Open:** Not committed or pushed. Meetings/events are no longer editable in the Lektor admin UI (edit the JSON files instead). Other lists (contacts, past presidents, videos) are still flow blocks; could move to JSON the same way if wanted.
+
+## 2026-12-17 — Commit and push the JSON data change
+
+**Request:** Approve committing and pushing the JSON-driven meetings/events/repeaters change.
+
+**Actions:** Committed all changes from the previous entry and pushed `main` (triggers the GitHub Pages deploy).

@@ -1,0 +1,24 @@
+{
+  "defaults": {
+    "title": "Ak-Sar-Ben ARC meeting",
+    "time": "7 PM – 9 PM",
+    "location": "American Red Cross"
+  },
+  "meetings": [
+    {
+      "date": "2027-01-08",
+      "topic": "Meshcore",
+      "speaker": "W8ING"
+    },
+    {
+      "date": "2027-02-12",
+      "topic": "",
+      "speaker": ""
+    },
+    {
+      "date": "2027-03-12",
+      "topic": "",
+      "speaker": ""
+    }
+  ]
+}

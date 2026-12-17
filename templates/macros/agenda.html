@@ -1,26 +1,29 @@
-{% macro agenda(events) -%}
-<ol class="agenda">
-    {%- for e in events %}
-    <li class="agenda-item kind-{{ e.kind }}">
-        <time class="datebox" datetime="{{ e.date.isoformat() }}">
-            <span>{{ e.date.strftime('%b') }}</span>
-            <strong>{{ e.date.day }}</strong>
-            <span>{{ e.date.strftime('%a') }}</span>
-        </time>
-        <div>
-            <h3>
-                {%- if e.link %}<a href="{{ e.link }}">{{ e.title }}</a>{% elif e.kind == 'meeting' %}<a href="{{ '/events'|url }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif -%}
-            </h3>
-            {%- set details = e.program or e.location %}
-            {%- if e.time or details %}
-            <p class="meta">{{ e.time }}{% if e.time and details %} · {% endif %}{{ details }}</p>
-            {%- endif %}
-        </div>
-    </li>
-    {%- endfor %}
-</ol>
-{%- endmacro %}
-
-{% macro upcoming(events_page) -%}
-{{- events_page.children.filter(F.date >= today()) -}}
+{#- Agenda of meetings and events. The build renders it from assets/data/*.json;
+    assets/js/site.js re-renders it in the browser (data-agenda) with the visitor's date. -#}
+{% macro agenda(events, limit=0, empty='') -%}
+<div data-agenda data-meetings="{{ '/data/meetings.json'|url }}" data-events="{{ '/data/events.json'|url }}" data-meeting-link="{{ '/events'|url }}"{% if limit %} data-limit="{{ limit }}"{% endif %}{% if empty %} data-empty="{{ empty }}"{% endif %}>
+    {%- if events %}
+    <ol class="agenda">
+        {%- for e in events %}
+        <li class="agenda-item kind-{{ e.kind }}">
+            <time class="datebox" datetime="{{ e.date.isoformat() }}">
+                <span>{{ e.date.strftime('%b') }}</span>
+                <strong>{{ e.date.day }}</strong>
+                <span>{{ e.date.strftime('%a') }}</span>
+            </time>
+            <div>
+                <h3>
+                    {%- if e.link %}<a href="{{ e.link }}">{{ e.title }}</a>{% elif e.kind == 'meeting' %}<a href="{{ '/events'|url }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif -%}
+                </h3>
+                {%- if e.time or e.details %}
+                <p class="meta">{{ e.time }}{% if e.time and e.details %} · {% endif %}{{ e.details }}</p>
+                {%- endif %}
+            </div>
+        </li>
+        {%- endfor %}
+    </ol>
+    {%- elif empty %}
+    <p class="callout">{{ empty }}</p>
+    {%- endif %}
+</div>
 {%- endmacro %}

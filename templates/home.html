@@ -3,7 +3,9 @@
 {% block title %}Ak-Sar-Ben Amateur Radio Club · Omaha, Nebraska{% endblock %}
 {% block body %}
 {%- set events = site.get('/events') %}
-{%- set upcoming = events.children.filter(F.date >= today()).all() %}
+{#- Meetings come from assets/data/meetings.json, other events from assets/data/events.json;
+    assets/js/site.js re-renders the meeting card and agenda with the visitor's date. #}
+{%- set upcoming = agenda_items()|selectattr('date', 'ge', today())|list %}
 {%- set next_meeting = upcoming|selectattr('kind', 'equalto', 'meeting')|first %}
 <section class="hero">
     <div class="wrap hero-grid">
@@ -16,16 +18,13 @@
                 <a class="button button-ghost" href="{{ '/join'|url }}">Join the club</a>
             </div>
         </div>
-        {%- if next_meeting %}
-        <aside class="meeting-card" aria-labelledby="next-meeting">
+        <aside class="meeting-card" aria-labelledby="next-meeting" data-next-meeting="{{ '/data/meetings.json'|url }}"{% if not next_meeting %} hidden{% endif %}>
             <p class="eyebrow" id="next-meeting">Next meeting</p>
-            <p class="meeting-date">{{ next_meeting.date.strftime('%A, %B') }} {{ next_meeting.date.day }}</p>
-            <p class="meeting-time">{{ next_meeting.time.split(' – ')[0] if next_meeting.time else '7 PM' }} · Everyone welcome</p>
+            <p class="meeting-date" data-field="date">{% if next_meeting %}{{ next_meeting.date.strftime('%A, %B') }} {{ next_meeting.date.day }}{% endif %}</p>
+            <p class="meeting-time"><span data-field="time">{{ next_meeting.time.split(' – ')[0] if next_meeting and next_meeting.time else '7 PM' }}</span> · Everyone welcome</p>
             <dl>
-                {%- if next_meeting.program %}
-                <dt>Program</dt>
-                <dd>{{ next_meeting.program }}</dd>
-                {%- endif %}
+                <dt data-field="program-label"{% if not (next_meeting and next_meeting.program) %} hidden{% endif %}>Program</dt>
+                <dd data-field="program"{% if not (next_meeting and next_meeting.program) %} hidden{% endif %}>{{ next_meeting.program if next_meeting }}</dd>
                 <dt>Where</dt>
                 <dd>
                     {{ events.meeting_venue }}<br />
@@ -34,7 +33,6 @@
             </dl>
             <p class="small">{{ events.meeting_note }}</p>
         </aside>
-        {%- endif %}
     </div>
 </section>
 
@@ -72,7 +70,7 @@
             <h2 id="upcoming-heading">Coming up</h2>
             <a href="{{ '/events'|url }}">Full calendar →</a>
         </div>
-        {{ agenda(upcoming[:this.agenda_count or 6]) }}
+        {{ agenda(upcoming[:this.agenda_count or 6], limit=this.agenda_count or 6) }}
     </section>
 </div>
 {% endblock %}

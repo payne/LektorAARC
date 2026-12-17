@@ -3,7 +3,7 @@ name: Deploy site to GitHub Pages
 on:
   push:
     branches: [main]
-  # Rebuild daily so past events drop off the calendar and home page.
+  # Rebuild daily: the built pages (shown without JavaScript) and "event has passed" notes use the build date.
   schedule:
     - cron: "0 11 * * *"
   workflow_dispatch:

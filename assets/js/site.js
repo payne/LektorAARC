@@ -108,3 +108,135 @@ document.querySelectorAll(".nav-menu").forEach((menu) => {
   // Leaving the menu with Tab closes it.
   menu.addEventListener("focusout", (e) => { if (!menu.contains(e.relatedTarget)) set(false); });
 });
+
+// ---------------------------------------------------------------------------------------------
+// Pages driven by the JSON files in assets/data/ (served at /data/):
+//   meetings.json  club meetings: date, topic, speaker (and optional time, location, title, link)
+//   events.json    other events: date, title, kind (testing / other), time, location, link
+//   repeaters.json repeater tables by band;  nets.json  weekly nets by day
+// The build renders these files too (so pages work without JavaScript); here they are rendered
+// again with the visitor's date, so past meetings and events drop off without a rebuild.
+// Keep this in step with templates/macros/agenda.html and packages/aarc-helpers.
+(() => {
+  const pad = (n) => String(n).padStart(2, "0");
+  const now = new Date();
+  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const parseDate = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
+  const fmt = (date, opts) => date.toLocaleDateString("en-US", opts);
+
+  // el("li", {class: "x"}, child, "text", ...): text is always set as text, never as HTML.
+  const el = (tag, attrs = {}, ...children) => {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) if (v !== null && v !== undefined && v !== false) node.setAttribute(k, v);
+    for (const c of children.flat()) if (c !== null && c !== undefined && c !== "") node.append(c);
+    return node;
+  };
+
+  const cache = {};
+  const load = (url) => (cache[url] ??= fetch(url, { cache: "no-cache" }).then((r) => {
+    if (!r.ok) throw new Error(`${url}: ${r.status}`);
+    return r.json();
+  }));
+
+  // Minutes after midnight of the first time in "7:30 PM – 9 PM"; unknown times sort last.
+  const timeKey = (time) => {
+    const m = /(\d{1,2})(?::(\d{2}))?\s*([AP])M/i.exec(time || "");
+    if (!m) return 24 * 60;
+    return ((+m[1] % 12) + (m[3].toUpperCase() === "P" ? 12 : 0)) * 60 + +(m[2] || 0);
+  };
+  const program = (m) => {
+    const topic = (m.topic || "").trim(), speaker = (m.speaker || "").trim();
+    return topic && speaker ? `${topic} by ${speaker}` : topic || speaker;
+  };
+  const meetingItems = (data) => {
+    const d = data.defaults || {};
+    return (data.meetings || []).map((m) => {
+      const prog = program(m), location = m.location || d.location || "";
+      return { date: m.date, kind: "meeting", title: m.title || d.title || "Club meeting", time: m.time || d.time || "",
+               link: m.link || "", program: prog, details: prog || location };
+    });
+  };
+  const upcoming = (items) => items
+    .filter((i) => i.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date) || timeKey(a.time) - timeKey(b.time) || a.title.localeCompare(b.title));
+
+  const fail = (where) => (err) => console.warn("Couldn't load data for", where, err);
+
+  // Home page: the "Next meeting" card.
+  document.querySelectorAll("[data-next-meeting]").forEach((card) => {
+    load(card.dataset.nextMeeting).then((data) => {
+      const next = upcoming(meetingItems(data))[0];
+      card.hidden = !next;
+      if (!next) return;
+      const date = parseDate(next.date);
+      const field = (name) => card.querySelector(`[data-field="${name}"]`);
+      field("date").textContent = `${fmt(date, { weekday: "long" })}, ${fmt(date, { month: "long" })} ${date.getDate()}`;
+      field("time").textContent = next.time ? next.time.split(" – ")[0] : "7 PM";
+      field("program").textContent = next.program;
+      field("program").hidden = field("program-label").hidden = !next.program;
+    }).catch(fail(card));
+  });
+
+  // Agendas (home page "Coming up" and the events page): meetings and events together.
+  document.querySelectorAll("[data-agenda]").forEach((box) => {
+    const { meetings, events, meetingLink, limit, empty } = box.dataset;
+    Promise.all([load(meetings), load(events)]).then(([m, e]) => {
+      const others = e.map((x) => ({ ...x, kind: x.kind || "other", details: x.program || x.location || "" }));
+      let items = upcoming([...meetingItems(m), ...others]);
+      if (limit) items = items.slice(0, +limit);
+      if (!items.length) {
+        box.replaceChildren(empty ? el("p", { class: "callout" }, empty) : "");
+        return;
+      }
+      box.replaceChildren(el("ol", { class: "agenda" }, items.map((i) => {
+        const date = parseDate(i.date);
+        const href = i.link || (i.kind === "meeting" ? meetingLink : "");
+        return el("li", { class: `agenda-item kind-${i.kind}` },
+          el("time", { class: "datebox", datetime: i.date },
+            el("span", {}, fmt(date, { month: "short" })),
+            el("strong", {}, String(date.getDate())),
+            el("span", {}, fmt(date, { weekday: "short" }))),
+          el("div", {},
+            el("h3", {}, href ? el("a", { href }, i.title) : i.title),
+            i.time || i.details ? el("p", { class: "meta" }, [i.time, i.details].filter(Boolean).join(" · ")) : null));
+      })));
+    }).catch(fail(box));
+  });
+
+  // Repeaters page: jump links and one table per band.
+  document.querySelectorAll("[data-repeaters]").forEach((box) => {
+    load(box.dataset.repeaters).then((bands) => {
+      const cols = ["output", "offset", "call", "tone", "sponsor", "notes"];
+      box.replaceChildren(
+        el("nav", { class: "chips", "aria-label": "Jump to" },
+          bands.map((b) => el("a", { href: `#band-${b.id}` }, b.name)),
+          el("a", { href: "#nets" }, "Weekly nets")),
+        ...bands.flatMap((b) => [
+          el("h2", { id: `band-${b.id}` }, b.name),
+          el("div", { class: "table-scroll" },
+            el("table", { class: "data" },
+              el("thead", {}, el("tr", {}, ["Output", "Offset", "Call", "Tone", "Sponsor", "Notes"].map((h) => el("th", {}, h)))),
+              el("tbody", {}, (b.repeaters || []).map((r) => el("tr", { class: r.club ? "is-club" : null },
+                cols.map((c, n) => el("td", { class: n < 4 ? "mono" : null }, r[c] || ""))))))),
+        ]));
+      // The page may have been opened at #band-…: scroll there now that the heading exists again.
+      if (location.hash.startsWith("#band-")) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }).catch(fail(box));
+  });
+
+  // Repeaters page: weekly nets by day; today's day is marked.
+  document.querySelectorAll("[data-nets]").forEach((box) => {
+    const weekday = fmt(now, { weekday: "long" });
+    load(box.dataset.nets).then((days) => {
+      box.replaceChildren(...days.map((d) => {
+        const isToday = d.day === weekday;
+        return el("section", { class: isToday ? "is-today" : null },
+          el("h3", {}, d.day, isToday ? el("span", { class: "today" }, "Today") : null),
+          el("ul", {}, (d.nets || []).map((n) => el("li", {},
+            el("span", { class: "mono" }, n.time || ""),
+            el("span", { class: "mono freq-sm" }, n.freq || ""),
+            el("span", {}, n.name || "")))));
+      }));
+    }).catch(fail(box));
+  });
+})();

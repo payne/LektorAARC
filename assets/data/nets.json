@@ -1,0 +1,142 @@
+[
+  {
+    "day": "Monday",
+    "nets": [
+      {
+        "time": "7 PM",
+        "freq": "145.290",
+        "name": "Southwest Iowa ARES (Glenwood, IA)"
+      },
+      {
+        "time": "8 PM",
+        "freq": "144.220",
+        "name": "NE Missouri SWOT"
+      },
+      {
+        "time": "9 PM",
+        "freq": "146.940",
+        "name": "Chat Net (K0USA repeater)"
+      }
+    ]
+  },
+  {
+    "day": "Tuesday",
+    "nets": [
+      {
+        "time": "7 PM",
+        "freq": "147.360",
+        "name": "QCWA Net, Chapter 210 (Seasonal, October through March)"
+      },
+      {
+        "time": "8 PM",
+        "freq": "50.200",
+        "name": "6m SSB Net"
+      },
+      {
+        "time": "9 PM",
+        "freq": "145.310",
+        "name": "Washington Co. ARES (Washington Co., NE)"
+      }
+    ]
+  },
+  {
+    "day": "Wednesday",
+    "nets": [
+      {
+        "time": "7 PM",
+        "freq": "146.670",
+        "name": "Dodge Co. ARES (Dodge Co., NE)"
+      },
+      {
+        "time": "8 PM",
+        "freq": "147.390",
+        "name": "Mid-America Council Radio Scouting Net (PL 131.8)"
+      },
+      {
+        "time": "8 PM",
+        "freq": "145.310",
+        "name": "Saunders Co. ARES (Saunders Co., NE)"
+      },
+      {
+        "time": "9 PM",
+        "freq": "442.225",
+        "name": "Pottawattamie County ARES (Council Bluffs, IA)"
+      }
+    ]
+  },
+  {
+    "day": "Thursday",
+    "nets": [
+      {
+        "time": "8 PM",
+        "freq": "28.350",
+        "name": "10-Meter Net"
+      },
+      {
+        "time": "8 PM",
+        "freq": "144.250",
+        "name": "2-Meter SSB Net"
+      },
+      {
+        "time": "8 PM",
+        "freq": "146.360",
+        "name": "Heartland DX Association"
+      },
+      {
+        "time": "9 PM",
+        "freq": "28.305",
+        "name": "10-Meter Net"
+      }
+    ]
+  },
+  {
+    "day": "Friday",
+    "nets": [
+      {
+        "time": "10 PM",
+        "freq": "224.760",
+        "name": "Promote the Band Net"
+      }
+    ]
+  },
+  {
+    "day": "Saturday",
+    "nets": [
+      {
+        "time": "12 PM",
+        "freq": "146.820",
+        "name": "Swap Net (Council Bluffs, IA)"
+      },
+      {
+        "time": "7 PM",
+        "freq": "145.290",
+        "name": "Heartland Hams Saturday Tech Net"
+      },
+      {
+        "time": "8:30 PM",
+        "freq": "3.921",
+        "name": "QCWA Chapter 20"
+      }
+    ]
+  },
+  {
+    "day": "Sunday",
+    "nets": [
+      {
+        "time": "8 AM",
+        "freq": "3.9025",
+        "name": "Swap Net"
+      },
+      {
+        "time": "8:30 AM",
+        "freq": "3.8965",
+        "name": "3900 Club"
+      },
+      {
+        "time": "9 PM",
+        "freq": "146.940",
+        "name": "Douglas Co. ARES Net (K0USA repeater)"
+      }
+    ]
+  }
+]
