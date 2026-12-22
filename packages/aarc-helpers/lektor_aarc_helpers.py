@@ -5,6 +5,11 @@
   ``assets/data/`` (meetings, events, repeaters, nets) so the build renders
   them too. ``assets/js/site.js`` renders the same files again in the
   browser, with the visitor's date; keep the two in step.
+* ``contacts`` filter: turns ``contact:<id>`` links (``[](contact:board)`` in
+  Markdown, ``<a href="contact:board"></a>`` in HTML) into ``mailto:`` links
+  with the address from ``assets/data/contacts.json``; an empty link text
+  becomes the address. ``layout.html`` runs every page body through it, so the
+  JSON file is the only place an officer address is written down.
 * ``claude_log()``: the entries of ``claude-log.md``, newest first, for the
   "About this site" page.
 * ``site_version()``: the git commit being built and its date in Central time.
@@ -22,6 +27,7 @@ import subprocess
 
 from lektor.context import get_ctx
 from lektor.pluginsystem import Plugin
+from markupsafe import Markup
 
 _EXPLICIT_ID = re.compile(r"\s*\{#([A-Za-z0-9_-]+)\}\s*$")
 
@@ -98,6 +104,35 @@ def parse_claude_log(text):
     return entries
 
 
+_CONTACT_LINK = re.compile(r'(<a\b[^>]*?\bhref=")contact:([A-Za-z0-9_-]+)("[^>]*>)(\s*</a>)?')
+
+
+def contact_emails(data):
+    """``{id: email}`` from contacts.json: ids of contacts, and of groups that have an email."""
+    emails = {}
+    for group in data.get("groups", []):
+        if group.get("id") and group.get("email"):
+            emails[group["id"]] = group["email"]
+        for contact in group.get("contacts", []):
+            email = contact.get("email") or group.get("email")
+            if contact.get("id") and email:
+                emails[contact["id"]] = email
+    return emails
+
+
+def link_contacts(html, emails):
+    """Replace ``contact:<id>`` hrefs with ``mailto:`` links; fill empty links with the address."""
+    def replace(match):
+        key = match.group(2)
+        if key not in emails:
+            raise ValueError("contact:%s is not an id in assets/data/contacts.json (ids: %s)"
+                             % (key, ", ".join(sorted(emails))))
+        email = emails[key]
+        link = match.group(1) + "mailto:" + email + match.group(3)
+        return link + email + "</a>" if match.group(4) is not None else link
+    return _CONTACT_LINK.sub(replace, html)
+
+
 CENTRAL = "America/Chicago"
 
 
@@ -131,6 +166,14 @@ class AarcHelpersPlugin(Plugin):
         self.env.jinja_env.globals["meeting_program"] = meeting_program
         self.env.jinja_env.globals["claude_log"] = self.claude_log
         self.env.jinja_env.globals["site_version"] = self.site_version
+        self.env.jinja_env.filters["contacts"] = self.contacts_filter
+
+    def contacts_filter(self, html):
+        """Jinja filter: resolve ``contact:<id>`` links (see ``link_contacts``)."""
+        text = str(html)
+        if "contact:" not in text:
+            return html
+        return Markup(link_contacts(text, contact_emails(self.site_data("contacts"))))
 
     def site_version(self):
         """The commit being built: short and full hash, commit time (ISO and Central), build time."""

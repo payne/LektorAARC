@@ -1,33 +1,29 @@
 {% extends "layout.html" %}
 {% from "macros/page.html" import page_head %}
+{#- The list comes from assets/data/contacts.json; a contact without an email uses its group's. -#}
 {% block body %}
 {{ page_head(this.title, this.lede) }}
 <div class="wrap contact-groups">
-    {%- set ns = namespace(open=false) %}
-    {%- for b in this.contacts.blocks %}
-    {%- if b._flowblock == 'contact-group' %}
-    {%- if ns.open %}
-        </ul>
-    </section>
-    {%- endif %}
-    {%- set ns.open = true %}
-    <section>
-        <h2>{{ b.heading }}</h2>
+    {%- for g in site_data("contacts").groups %}
+    <section{% if g.id %} id="{{ g.id }}"{% endif %}>
+        <h2>{{ g.heading }}</h2>
         <ul class="contacts">
-    {%- else %}
-            <li>
-                <span class="role">{{ b.role }}</span>
-                <span class="mono">{{ b.call }}</span>
-                {%- if b.email %}
-                <a href="mailto:{{ b.email }}">{{ b.email }}</a>
+            {%- for c in g.contacts %}
+            {%- set email = c.email or g.email %}
+            <li{% if c.id %} id="{{ c.id }}"{% endif %}>
+                <span class="role">{{ c.role }}</span>
+                <span class="mono">{{ c.call }}</span>
+                {%- if c.name %}
+                <span class="name">{{ c.name }}</span>
+                {%- endif %}
+                {%- if email %}
+                <a href="mailto:{{ email }}">{{ email }}</a>
                 {%- endif %}
             </li>
-    {%- endif %}
-    {%- endfor %}
-    {%- if ns.open %}
+            {%- endfor %}
         </ul>
     </section>
-    {%- endif %}
+    {%- endfor %}
 </div>
 {%- if this.body %}
 <section class="wrap contact-form prose" id="message">

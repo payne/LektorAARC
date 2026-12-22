@@ -65,7 +65,8 @@
     </header>
 
     <main id="main">
-{% block body %}{% endblock %}
+{#- contact:<id> links become officer emails from assets/data/contacts.json -#}
+{% filter contacts %}{% block body %}{% endblock %}{% endfilter %}
     </main>
 
     <footer class="site-footer">

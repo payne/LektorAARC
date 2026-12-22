@@ -23,8 +23,8 @@ worked out from the date of the build. Meetings and events are also re-checked i
 | `models/`, `flowblocks/` | Content models / repeatable blocks used by the admin UI |
 | `templates/` | Jinja2 templates (`layout.html` holds the header, menu and footer) |
 | `assets/` | CSS, JS, logo, favicon, app manifest and icons (copied as-is) |
-| `assets/data/*.json` | Meetings, events, repeaters and nets (see [Data files](#data-files)) |
-| `packages/aarc-helpers/` | Local plugin: `today()` and the JSON data helpers in templates, `passed_event` test, heading anchors |
+| `assets/data/*.json` | Meetings, events, repeaters, nets and contacts (see [Data files](#data-files)) |
+| `packages/aarc-helpers/` | Local plugin: `today()` and the JSON data helpers in templates, `contacts` filter, `passed_event` test, heading anchors |
 
 ## Content models
 
@@ -37,7 +37,7 @@ worked out from the date of the build. Meetings and events are also re-checked i
 | `/ham-hums/<year>/` | `hh-year` | Issues 1951–2026 are stored in the GitHub release (see below) and listed in the year's `archived` blocks. A new issue can simply be attached to its year (its `.pdf.lr` holds title, short label and page count) |
 | `/photos/<album>/` | `album` | Images are attachments with a caption (`.jpg.lr`); thumbnails are generated |
 | `/videos` | `videos` | Flow of `video-section` and `video` (YouTube id) blocks |
-| `/contacts` | `contacts` | Flow of `contact-group` and `contact` blocks |
+| `/contacts` | `contacts` | Lede and text after the list; the list comes from `contacts.json` |
 | `/past-presidents` | `past-presidents` | Flow of `president` blocks |
 | `/events` | `events` | Lede, regular meeting venue and note; the calendar comes from `meetings.json` and `events.json` |
 | `/repeaters` | `repeaters` | Club repeater box and nets intro; the tables come from `repeaters.json` and `nets.json` |
@@ -53,13 +53,25 @@ directly (in a text editor or on GitHub) and push.
 | `events.json` | "Coming up", `/events` | `date`, `title`, `kind` (`testing` or `other`), `time` (e.g. `7:30 PM`), `location`, `link` |
 | `repeaters.json` | `/repeaters` tables | One entry per band: `id`, `name`, `repeaters` (`output`, `offset`, `call`, `tone`, `sponsor`, `notes`, `club`) |
 | `nets.json` | `/repeaters` weekly nets | One entry per day: `day`, `nets` (`time`, `freq`, `name`) |
+| `contacts.json` | `/contacts` list, and every officer email on the site | `groups`: `heading`, optional `id` and `email`, `contacts` (`id`, `role`, `call`, `email`, optional `name`). A contact without `email` uses its group's |
 
 The files are used twice: the build renders them into the pages (so they work without JavaScript),
 and `assets/js/site.js` renders them again in the browser using the visitor's date. So the next
 meeting and the calendar move on by themselves after a meeting has passed, without a rebuild, and
-the nets list marks today's day. Items are sorted by date and then by the first time in `time`.
+the nets list marks today's day. (`contacts.json` is only used by the build: a change shows after the next deploy.) Items are sorted by date and then by the first time in `time`.
 The Jinja side is in `templates/macros/agenda.html` and `packages/aarc-helpers`; keep it in step
 with `site.js` when changing what is shown.
+
+### Officer emails
+
+`contacts.json` is the only place officer addresses are written. Elsewhere, link to a contact by its
+`id` (or a group's `id`, such as `board`) and the build fills in the address:
+
+- Markdown: `[](contact:board)` shows the address; `[write to us](contact:membership)` keeps your text.
+- HTML fields: `<a href="contact:membership"></a>` (or with your own link text).
+
+An unknown id stops the build with a list of the valid ids. Addresses that aren't on the contacts page
+(`M2M@`, `equipment-committee@`) are still written directly in their pages.
 
 ## App (PWA) and updates
 

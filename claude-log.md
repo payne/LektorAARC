@@ -117,3 +117,25 @@
 - Tested in headless Chromium driven over the DevTools protocol: the worker registers and controls the page, 21 entries precached; with `version.json` changed to another commit the dialog opens with the right text and "Later" closes it; with the server stopped, saved pages (/repeaters/, /events/) load and an unsaved one shows the offline page; "Reload the whole site" clears the caches and reloads.
 
 **Open:** Committed and pushed after approval.
+
+## 2026-12-22 — Contacts from a JSON file
+
+**Request:** Create a JSON file to fill in the `/contacts` page and use it as the sole source of truth for
+that information everywhere in the site.
+
+**Done:**
+- New `assets/data/contacts.json`: groups (Officers, Board, Committees) with `id`, `role`, `call`, `email`
+  (optional `name`). The Board group carries the shared `board@` address, used by its members.
+- `templates/contacts.html` renders the list from the JSON (each entry gets an anchor `id`). Removed the
+  `contacts` flow field from `models/contacts.ini` and the list from `content/contacts/contents.lr`; deleted
+  the `contact` and `contact-group` flowblocks.
+- `packages/aarc-helpers`: new `contacts` Jinja filter. `layout.html` runs every page body through it, so
+  `[](contact:board)` (Markdown) or `<a href="contact:membership"></a>` (HTML) becomes a `mailto:` link
+  with the address from the JSON; empty link text becomes the address. An unknown id stops the build.
+- Replaced the hard-coded `board@`/`membership@` addresses in contacts, history, get-licensed, area-clubs
+  and join with `contact:` links. README documents the file and the link form.
+- Built to the scratchpad: all links resolve and no `contact:` hrefs are left in the output.
+
+**Open:** `M2M@` (Market to Market news post) and `equipment-committee@` (About) aren't on the contacts
+page, so they're left as written. Call signs in past presidents, history and the repeater sponsors are
+historical/repeater data, not contact info, and weren't changed. Not committed.
