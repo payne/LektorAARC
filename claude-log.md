@@ -139,3 +139,11 @@ that information everywhere in the site.
 **Open:** `M2M@` (Market to Market news post) and `equipment-committee@` (About) aren't on the contacts
 page, so they're left as written. Call signs in past presidents, history and the repeater sponsors are
 historical/repeater data, not contact info, and weren't changed. Not committed.
+
+## 2026-12-22 — How to trigger a GitHub Pages deploy
+
+**Request:** How do I trigger a deploy to GitHub Pages?
+
+**Done:** Read `.github/workflows/pages.yml`. Explained the three triggers: push to `main`, the daily
+11:00 UTC schedule, and manual `workflow_dispatch` (Actions tab → "Deploy site to GitHub Pages" →
+Run workflow, or `gh workflow run pages.yml`). No files changed besides this log.
