@@ -3,9 +3,9 @@
     {
       "heading": "Officers",
       "contacts": [
-        { "id": "president", "role": "President", "call": "AB0ZT", "email": "president@aksarbenarc.org" },
-        { "id": "vice-president", "role": "Vice President", "call": "KX0U", "email": "vicepresident@aksarbenarc.org" },
-        { "id": "secretary", "role": "Secretary", "call": "KE0OPB", "email": "secretary@aksarbenarc.org" },
+        { "id": "president", "role": "President", "call": "KC0WIH", "email": "president@aksarbenarc.org" },
+        { "id": "vice-president", "role": "Vice President", "call": "N0PEU", "email": "vicepresident@aksarbenarc.org" },
+        { "id": "secretary", "role": "Secretary", "call": "KF0TMZ", "email": "secretary@aksarbenarc.org" },
         { "id": "treasurer", "role": "Treasurer", "call": "KD0MMG", "email": "treasurer@aksarbenarc.org" }
       ]
     },
@@ -14,7 +14,7 @@
       "heading": "Board",
       "email": "board@aksarbenarc.org",
       "contacts": [
-        { "role": "Board", "call": "WE0BEP" },
+        { "role": "Board", "call": "KX0U" },
         { "role": "Board", "call": "N0POT" }
       ]
     },
@@ -22,7 +22,7 @@
       "heading": "Committees",
       "contacts": [
         { "id": "community-service", "role": "Community Service", "call": "K0CTU", "email": "community_service@aksarbenarc.org" },
-        { "id": "hamhum", "role": "Ham Hum", "call": "WE0BEP", "email": "hamhum@aksarbenarc.org" },
+        { "id": "hamhum", "role": "Ham Hum", "call": "KD0MMG", "email": "hamhum@aksarbenarc.org" },
         { "id": "membership", "role": "Membership", "call": "N0TRK", "email": "membership@aksarbenarc.org" },
         { "id": "prizes", "role": "Prizes", "call": "K0CTU", "email": "prizes@aksarbenarc.org" },
         { "id": "qsl", "role": "QSL", "call": "K0IL", "email": "qsl@aksarbenarc.org" },
