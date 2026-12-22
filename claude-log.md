@@ -147,3 +147,33 @@ historical/repeater data, not contact info, and weren't changed. Not committed.
 **Done:** Read `.github/workflows/pages.yml`. Explained the three triggers: push to `main`, the daily
 11:00 UTC schedule, and manual `workflow_dispatch` (Actions tab → "Deploy site to GitHub Pages" →
 Run workflow, or `gh workflow run pages.yml`). No files changed besides this log.
+
+## 2026-12-22 — Bellevue ARC calendar into events.json
+
+**Request:** Copy the events from https://bellevuearc.net/calendar/ into `events.json`.
+
+**Done:**
+- The calendar page loads its events with JavaScript from a Groups.io iCal feed
+  (`https://groups.io/ics/718262/6087073844835458013/feed.ics`). Downloaded and parsed the feed.
+- Every one-off event in the feed is in the past (the last is 2026-11-07), so none were copied.
+- Added the recurring "BARC Regular Meeting" (third Thursday, 7:30 PM, Masonic Lodge Dining Hall,
+  1910 Franklin St., Bellevue) to `assets/data/events.json` as "Bellevue ARC Meeting" on 2027-01-21,
+  02-18 and 03-18. That matches the file's existing horizon (other clubs' meetings run to March 2027).
+  The list stays sorted by date.
+
+**Open:** BARC's weekly nets (Mon club net, Tue tech net, Wed KN0BSA, Thu DSTAR/DMR, Fri W0JJK
+ragchew, Mon Bible study) weren't added: they would swamp the agenda and belong in `nets.json`, if
+anywhere. Not committed.
+
+## 2026-12-22 — Link Bellevue ARC Meeting to bellevuearc.net
+
+**Request:** All occurrences of "Bellevue ARC Meeting" should hyperlink to https://bellevuearc.net.
+
+**Done:** The three "Bellevue ARC Meeting" events in `assets/data/events.json` (2027-01-21,
+2027-02-18, and the last entry) had `link` set to `https://bellevuearc.net/calendar/`; changed each to
+`https://bellevuearc.net`. The agenda macro and `site.js` already render the title as a link when
+`link` is set, so no template change was needed. No other occurrences of the phrase exist in content
+or templates ("Bellevue ARC" in `repeaters.json` and the history page is not "Bellevue ARC Meeting",
+so left unchanged).
+
+**Open:** Not committed.
